@@ -1,6 +1,6 @@
 {
   "name": "fitness-start-max",
-  "version": "2.0.0",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "cap:sync": "npx cap sync android"

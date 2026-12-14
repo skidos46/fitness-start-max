@@ -2,5 +2,17 @@
   "appId": "ru.fitnessstart.max",
   "appName": "Фитнес-Старт MAX",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": false,
+  "backgroundColor": "#0b1120",
+  "android": {
+    "backgroundColor": "#0b1120"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "launchAutoHide": true,
+      "backgroundColor": "#0b1120",
+      "showSpinner": false
+    }
+  }
 }

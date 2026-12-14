@@ -2,17 +2,18 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0f172a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120" id="meta-theme-color">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Фитнес-Старт MAX v2</title>
-<link id="pwa-manifest" rel="manifest">
+<title>Фитнес-Старт MAX</title>
 <style>
   :root {
     --bg: #0b1120;
     --bg-card: #131c31;
     --bg-card-2: #1a2540;
+    --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --nav-bg: rgba(15, 23, 42, 0.98);
     --border: #263454;
     --text: #f1f5f9;
     --text-muted: #94a3b8;
@@ -21,246 +22,522 @@
     --warn: #f59e0b;
     --danger: #ef4444;
     --purple: #a855f7;
+    --input-bg: #0f172a;
+    --menu-bg: #0f172a;
+    --menu-hover: #1e293b;
     --radius: 14px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body.light-theme {
+    --bg: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-card-2: #f8fafc;
+    --header-bg: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    --nav-bg: rgba(255, 255, 255, 0.98);
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #0284c7;
+    --accent-2: #059669;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --purple: #7e22ce;
+    --input-bg: #ffffff;
+    --menu-bg: #ffffff;
+    --menu-hover: #e2e8f0;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   html, body {
+    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
-    background-color: var(--bg) !important;
+    background-color: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
+    line-height: 1.45;
     overflow-x: hidden;
   }
-  body {
-    padding-bottom: 92px;
-  }
-  .container { max-width: 980px; margin: 0 auto; padding: 14px; }
-  header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
-    position: sticky; top: 0; z-index: 40;
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  }
-  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
-  .logo-badge { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05101e; padding: 2px 7px; border-radius: 7px; font-size: 11px; font-weight: 900; }
-  .header-actions { display: flex; gap: 6px; align-items: center; }
-  .pill {
-    background: var(--bg-card-2); border: 1px solid var(--border); color: var(--text);
-    padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
-  }
-  .pill.active { background: var(--accent); color: #061224; border-color: var(--accent); }
 
-  /* Bottom Navigation */
-  nav.bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(15, 23, 42, 0.98);
-    border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(6, 1fr);
-    padding: 6px 4px env(safe-area-inset-bottom, 6px);
+  body { padding-bottom: 88px; }
+
+  .container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px;
   }
+
+  header {
+    width: 100%;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .logo-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 900;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .pill {
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 50;
+    background: var(--nav-bg);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 6px 2px env(safe-area-inset-bottom, 6px);
+  }
+
   .nav-btn {
-    background: none; border: none; color: var(--text-muted);
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    font-size: 10px; font-weight: 600; padding: 5px 2px; cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 1px;
+    cursor: pointer;
+    min-width: 0;
   }
   .nav-btn span.ico { font-size: 18px; line-height: 1; }
   .nav-btn.active { color: var(--accent); }
 
-  .tab-panel { display: none; animation: fadeIn .2s ease; }
+  .tab-panel { display: none; animation: fadeIn .18s ease; width: 100%; }
   .tab-panel.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Cards & Layout */
   .card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 15px; margin-bottom: 14px;
-  }
-  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  @media (max-width: 600px) {
-    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
   }
 
-  label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  @media (max-width: 560px) {
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .field-wrap { min-width: 0; width: 100%; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
   input, textarea {
-    width: 100%; background: var(--bg-card-2); border: 1px solid var(--border);
-    color: var(--text); border-radius: 10px; padding: 9px 11px; font-size: 14px;
+    width: 100%;
+    min-width: 0;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 14px;
     outline: none;
   }
   input:focus { border-color: var(--accent); }
 
-  /* Custom Styled Dropdown (Replaces native <select> to avoid white-screen/viewport glitches) */
-  .c-select { position: relative; width: 100%; user-select: none; }
+  .c-select { position: relative; width: 100%; min-width: 0; user-select: none; }
   .c-select-btn {
-    width: 100%; background: var(--bg-card-2); border: 1px solid var(--border);
-    color: var(--text); border-radius: 10px; padding: 9px 11px; font-size: 13.5px;
-    font-weight: 600; text-align: left; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    width: 100%;
+    min-width: 0;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .c-select-btn span.cs-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
   }
   .c-select-btn:hover, .c-select.open .c-select-btn { border-color: var(--accent); }
   .c-select-arrow { font-size: 11px; color: var(--text-muted); transition: transform .2s; flex-shrink: 0; }
   .c-select.open .c-select-arrow { transform: rotate(180deg); color: var(--accent); }
   .c-select-menu {
-    display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px);
-    background: #0f172a; border: 1px solid var(--accent); border-radius: 10px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75); z-index: 80;
-    max-height: 220px; overflow-y: auto; padding: 4px;
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    background: var(--menu-bg);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    z-index: 80;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 4px;
   }
   .c-select.open .c-select-menu { display: block; }
   .c-select-opt {
-    padding: 9px 10px; border-radius: 7px; font-size: 13.5px; font-weight: 600;
-    color: var(--text); cursor: pointer; transition: background .15s;
+    padding: 9px 10px;
+    border-radius: 7px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: background .15s;
   }
-  .c-select-opt:hover { background: #1e293b; }
-  .c-select-opt.selected { background: var(--accent); color: #051122; font-weight: 800; }
+  .c-select-opt:hover { background: var(--menu-hover); }
+  .c-select-opt.selected { background: var(--accent); color: #ffffff; font-weight: 800; }
 
   .btn {
-    background: var(--accent); color: #051122; border: none; border-radius: 10px;
-    padding: 9px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    max-width: 100%;
   }
   .btn:active { transform: scale(0.98); }
-  .btn-green { background: var(--accent-2); color: #041811; }
-  .btn-warn { background: var(--warn); color: #1c1102; }
-  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-green { background: var(--accent-2); color: #ffffff; }
+  .btn-warn { background: var(--warn); color: #ffffff; }
+  .btn-danger { background: var(--danger); color: #ffffff; }
   .btn-ghost { background: var(--bg-card-2); color: var(--text); border: 1px solid var(--border); }
   .btn-sm { padding: 6px 9px; font-size: 12px; border-radius: 8px; }
   .btn-block { width: 100%; }
 
   .stat-box {
-    background: var(--bg-card-2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px; text-align: center;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 6px;
+    text-align: center;
+    min-width: 0;
   }
-  .stat-val { font-size: 19px; font-weight: 800; color: var(--accent); }
+  .stat-val { font-size: 18px; font-weight: 800; color: var(--accent); }
   .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-  .progress-wrap { background: #0a101f; border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid var(--border); margin: 6px 0; }
+  .progress-wrap { background: var(--bg-card-2); border-radius: 999px; height: 10px; overflow: hidden; border: 1px solid var(--border); margin: 6px 0; }
   .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s; }
 
-  /* Exercise Items with Reps & Last Result */
   .ex-card {
-    background: var(--bg-card-2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 13px; margin-bottom: 10px; position: relative;
+    width: 100%;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    position: relative;
   }
   .ex-card.superset { border-left: 4px solid var(--purple); }
   .superset-badge {
-    display: inline-block; background: rgba(168, 85, 247, 0.2); color: #d8b4fe;
-    border: 1px solid rgba(168, 85, 247, 0.4); font-size: 11px; font-weight: 700;
-    padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+    display: inline-block;
+    background: rgba(168, 85, 247, 0.16);
+    color: var(--purple);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
   }
   .last-perf-badge {
-    display: inline-block; background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.3); font-size: 11px; font-weight: 600;
-    padding: 2px 8px; border-radius: 6px; margin-top: 5px;
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 5px;
   }
   .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .ex-name { font-weight: 700; font-size: 15px; }
+  .ex-name { font-weight: 700; font-size: 15px; word-break: break-word; }
   .ex-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-  .sets-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; }
+  .sets-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   .set-pill {
-    display: flex; align-items: center; gap: 4px;
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 9px; padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px 6px;
   }
   .set-pill.done { border-color: var(--accent-2); background: rgba(16, 185, 129, 0.14); }
   .set-rep-input {
-    width: 42px; padding: 4px 4px; text-align: center; font-size: 13px; font-weight: 700;
-    background: #0b1120; border: 1px solid var(--border); border-radius: 6px; color: var(--text);
+    width: 40px;
+    padding: 4px 2px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
   }
   .set-check-btn {
-    width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border);
-    background: var(--bg-card-2); color: var(--text); font-weight: 800; font-size: 12px; cursor: pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-card-2);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
   }
-  .set-check-btn.done { background: var(--accent-2); color: #041811; border-color: var(--accent-2); }
+  .set-check-btn.done { background: var(--accent-2); color: #ffffff; border-color: var(--accent-2); }
 
   .tech-box {
-    margin-top: 10px; padding: 10px; background: rgba(11, 17, 32, 0.7);
-    border-radius: 9px; font-size: 13px; color: #cbd5e1; display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    color: var(--text);
+    display: none;
   }
   .tech-box.open { display: block; }
 
-  /* Floating Rest Timer */
   .timer-bar {
-    position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%);
-    width: calc(100% - 24px); max-width: 520px; z-index: 45;
-    background: #0f172a; border: 1px solid var(--accent);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.65);
-    border-radius: 14px; padding: 10px 14px;
-    display: none; justify-content: space-between; align-items: center; gap: 10px;
+    position: fixed;
+    bottom: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 520px;
+    z-index: 45;
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
   }
   .timer-bar.active { display: flex; }
   .timer-clock { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--accent); }
 
-  /* Modal */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); z-index: 60;
-    display: none; align-items: center; justify-content: center; padding: 14px;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-    width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto; padding: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 14px;
   }
 
-  /* Muscle Map SVG */
-  .muscle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
-  @media (max-width: 540px) { .muscle-grid { grid-template-columns: 1fr; } }
-  .muscle-svg { width: 100%; max-width: 210px; margin: 0 auto; display: block; }
-  .m-part { fill: #263454; stroke: #0f172a; stroke-width: 1.5; transition: fill .3s; cursor: pointer; }
+  .muscle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: center; }
+  .muscle-svg { width: 100%; max-width: 180px; margin: 0 auto; display: block; }
+  .m-part { fill: #475569; stroke: var(--bg-card); stroke-width: 1.5; transition: fill .3s; cursor: pointer; }
   .m-part.worked-1 { fill: #0ea5e9; }
   .m-part.worked-2 { fill: #10b981; }
 
-  /* Heatmap Calendar */
-  .heatmap-grid {
-    display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px;
-  }
+  .heatmap-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
   .hm-cell {
-    aspect-ratio: 1; border-radius: 7px; background: var(--bg-card-2); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--text-muted);
+    aspect-ratio: 1;
+    border-radius: 7px;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
   }
-  .hm-cell.active-day { background: var(--accent-2); color: #041811; border-color: var(--accent-2); }
+  .hm-cell.active-day { background: var(--accent-2); color: #ffffff; border-color: var(--accent-2); }
   .hm-cell.today { outline: 2px solid var(--accent); }
 
-  /* Tags & Chips */
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .chip {
-    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    background: var(--bg-card-2); border: 1px solid var(--border); color: var(--text-muted); cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
   }
-  .chip.active { background: var(--accent); color: #051122; border-color: var(--accent); }
+  .chip.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
   .checklist-item {
-    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
-    background: var(--bg-card-2); border-radius: 10px; margin-bottom: 6px; cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
   }
-  .checklist-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent-2); }
+  .checklist-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent-2); flex-shrink: 0; }
   .checklist-item.checked span { text-decoration: line-through; color: var(--text-muted); }
 
-  /* Plate visual */
   .barbell-visual {
-    display: flex; align-items: center; justify-content: center; gap: 3px;
-    padding: 16px 8px; background: #090e1a; border-radius: 12px; margin-top: 10px; overflow-x: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 16px 8px;
+    background: var(--bg-card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 10px;
+    overflow-x: auto;
   }
-  .bar-shaft { height: 10px; width: 60px; background: #94a3b8; border-radius: 3px; }
+  .bar-shaft { height: 10px; width: 55px; background: #94a3b8; border-radius: 3px; }
   .bar-collar { height: 24px; width: 10px; background: #64748b; border-radius: 2px; }
   .plate {
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: 800; font-size: 10px; border-radius: 4px; padding: 0 4px;
-    writing-mode: vertical-rl; text-orientation: mixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 10px;
+    border-radius: 4px;
+    padding: 0 4px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
   }
 
-  /* HIIT Ring */
   .hiit-box {
-    text-align: center; padding: 18px; border-radius: 16px;
-    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
-    border: 2px solid var(--border); margin-top: 10px;
+    text-align: center;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--bg-card-2);
+    border: 2px solid var(--border);
+    margin-top: 10px;
   }
   .hiit-phase { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
-  .hiit-time { font-size: 50px; font-weight: 900; font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .hiit-time { font-size: 48px; font-weight: 900; font-variant-numeric: tabular-nums; margin: 4px 0; }
 </style>
 </head>
 <body>
@@ -271,19 +548,18 @@
     <span class="logo-badge">MAX</span>
   </div>
   <div class="header-actions">
-    <button class="pill" id="level-toggle" onclick="toggleLevel()">Новичок</button>
-    <button class="pill" onclick="openModal('modal-tools')">🧮 Инструменты</button>
+    <button class="pill" id="level-toggle" onclick="toggleLevel()" title="Переключить уровень">Новичок ▾</button>
+    <button class="pill" id="theme-toggle" onclick="toggleTheme()" title="День / Ночь">🌙</button>
+    <button class="pill" onclick="openModal('modal-tools')" title="Калькуляторы">🧮</button>
   </div>
 </header>
 
 <div class="container">
-
-  <!-- ==================== TAB 1: WORKOUTS ==================== -->
   <section id="tab-workout" class="tab-panel active">
     <div class="card">
       <div class="card-title">
         <span>🏋️ Тренировка дня</span>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn btn-sm btn-ghost" onclick="openModal('modal-cardio')">🏃 Кардио</button>
           <button class="btn btn-sm btn-ghost" onclick="openModal('modal-builder')">🛠 Конструктор</button>
           <button class="btn btn-sm btn-ghost" onclick="openModal('modal-catalog')">+ Упр.</button>
@@ -291,21 +567,20 @@
       </div>
 
       <div class="grid-2" style="margin-bottom:10px;">
-        <div>
+        <div class="field-wrap">
           <label>Программа тренировок</label>
           <div id="program-select-wrap"></div>
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Тренировочный день</label>
           <div id="day-select-wrap"></div>
         </div>
       </div>
 
-      <!-- Warmup Accordion -->
       <div style="background:var(--bg-card-2); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleWarmup()">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer;" onclick="toggleWarmup()">
           <span style="font-size:13px; font-weight:700;">🔥 Разминка перед стартом (5 мин)</span>
-          <span id="warmup-status" style="font-size:12px; color:var(--accent);">0/4 готово ▾</span>
+          <span id="warmup-status" style="font-size:12px; color:var(--accent); white-space:nowrap;">0/4 ▾</span>
         </div>
         <div id="warmup-list" style="display:none; margin-top:8px;"></div>
       </div>
@@ -313,48 +588,46 @@
       <div id="workout-exercises"></div>
 
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-        <button class="btn btn-green" style="flex:1;" onclick="finishWorkout()">✅ Завершить и сохранить тренировку</button>
+        <button class="btn btn-green" style="flex:1; min-width:190px;" onclick="finishWorkout()">✅ Завершить тренировку</button>
         <button class="btn btn-ghost" onclick="resetWorkoutChecks()">↺ Сброс</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 2: MUSCLE MAP & HIIT ==================== -->
   <section id="tab-muscles" class="tab-panel">
     <div class="card">
       <div class="card-title">
-        <span>🧬 Карта нагрузки мышц (за 7 дней)</span>
-        <button class="btn btn-sm btn-ghost" onclick="resetMuscleWeek()">Сбросить неделю</button>
+        <span>🧬 Карта нагрузки мышц (7 дней)</span>
+        <button class="btn btn-sm btn-ghost" onclick="resetMuscleWeek()">Сбросить</button>
       </div>
       <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-        Подсвечивает группы мышц по завершённым тренировкам. Серые зоны ещё не работали на этой неделе.
+        Закрашивает группы мышц по завершённым тренировкам. Серые зоны ещё не работали на этой неделе.
       </p>
       <div class="muscle-grid">
         <div>
-          <div style="text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">ВИД СПЕРЕДИ</div>
+          <div style="text-align:center; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">СПЕРЕДИ</div>
           <svg class="muscle-svg" viewBox="0 0 200 320">
-            <circle cx="100" cy="26" r="16" fill="#1e293b" stroke="#334155"/>
-            <rect x="92" y="42" width="16" height="12" fill="#1e293b"/>
+            <circle cx="100" cy="26" r="16" fill="#334155"/>
+            <rect x="92" y="42" width="16" height="12" fill="#334155"/>
             <ellipse id="m-shoulders-f1" data-muscle="Плечи" cx="62" cy="68" rx="14" ry="16" class="m-part"/>
             <ellipse id="m-shoulders-f2" data-muscle="Плечи" cx="138" cy="68" rx="14" ry="16" class="m-part"/>
             <path id="m-chest-1" data-muscle="Грудь" d="M74,58 L98,58 L98,92 L72,88 Z" class="m-part"/>
             <path id="m-chest-2" data-muscle="Грудь" d="M102,58 L126,58 L128,88 L102,92 Z" class="m-part"/>
             <rect id="m-biceps-1" data-muscle="Руки" x="46" y="84" width="14" height="36" rx="7" class="m-part"/>
             <rect id="m-biceps-2" data-muscle="Руки" x="140" y="84" width="14" height="36" rx="7" class="m-part"/>
-            <rect x="42" y="123" width="12" height="38" rx="6" fill="#1e293b"/>
-            <rect x="146" y="123" width="12" height="38" rx="6" fill="#1e293b"/>
+            <rect x="42" y="123" width="12" height="38" rx="6" fill="#334155"/>
+            <rect x="146" y="123" width="12" height="38" rx="6" fill="#334155"/>
             <rect id="m-core" data-muscle="Пресс" x="78" y="95" width="44" height="58" rx="8" class="m-part"/>
             <path id="m-quads-1" data-muscle="Ноги" d="M72,160 L97,160 L94,230 L74,230 Z" class="m-part"/>
             <path id="m-quads-2" data-muscle="Ноги" d="M103,160 L128,160 L126,230 L106,230 Z" class="m-part"/>
-            <rect x="75" y="236" width="18" height="56" rx="8" fill="#1e293b"/>
-            <rect x="107" y="236" width="18" height="56" rx="8" fill="#1e293b"/>
+            <rect x="75" y="236" width="18" height="56" rx="8" fill="#334155"/>
+            <rect x="107" y="236" width="18" height="56" rx="8" fill="#334155"/>
           </svg>
         </div>
-
         <div>
-          <div style="text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">ВИД СЗАДИ</div>
+          <div style="text-align:center; font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">СЗАДИ</div>
           <svg class="muscle-svg" viewBox="0 0 200 320">
-            <circle cx="100" cy="26" r="16" fill="#1e293b" stroke="#334155"/>
+            <circle cx="100" cy="26" r="16" fill="#334155"/>
             <ellipse id="m-shoulders-b1" data-muscle="Плечи" cx="62" cy="68" rx="13" ry="15" class="m-part"/>
             <ellipse id="m-shoulders-b2" data-muscle="Плечи" cx="138" cy="68" rx="13" ry="15" class="m-part"/>
             <path id="m-back-1" data-muscle="Спина" d="M74,56 L126,56 L118,118 L82,118 Z" class="m-part"/>
@@ -369,23 +642,21 @@
           </svg>
         </div>
       </div>
-
-      <div id="muscle-summary" class="grid-3" style="margin-top:14px;"></div>
+      <div id="muscle-summary" class="grid-3" style="margin-top:12px;"></div>
     </div>
 
-    <!-- HIIT / Tabata Timer Card -->
     <div class="card">
-      <div class="card-title"><span>⏱ Интервальный таймер (Табата / HIIT / Пресс)</span></div>
+      <div class="card-title"><span>⏱ Интервальный таймер (Табата / HIIT)</span></div>
       <div class="grid-3">
-        <div>
+        <div class="field-wrap">
           <label>Работа (сек)</label>
           <input type="number" id="hiit-work" value="30" min="5" max="300">
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Отдых (сек)</label>
           <input type="number" id="hiit-rest" value="15" min="5" max="300">
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Раундов</label>
           <input type="number" id="hiit-rounds" value="6" min="1" max="30">
         </div>
@@ -402,13 +673,12 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 3: NUTRITION ==================== -->
   <section id="tab-food" class="tab-panel">
     <div class="card">
       <div class="card-title">
         <span>🥗 Дневник питания и КБЖУ</span>
         <div style="display:flex; gap:6px;">
-          <button class="btn btn-sm btn-ghost" onclick="openModal('modal-custom-food')">+ Своё блюдо</button>
+          <button class="btn btn-sm btn-ghost" onclick="openModal('modal-custom-food')">+ Блюдо</button>
           <button class="btn btn-sm btn-ghost" onclick="openModal('modal-shopping')">🛒 Покупки</button>
         </div>
       </div>
@@ -433,7 +703,6 @@
       </div>
       <div class="progress-wrap"><div class="progress-bar" id="kcal-bar" style="width:0%"></div></div>
 
-      <!-- Water & Steps -->
       <div class="grid-2" style="margin-top:12px;">
         <div style="background:var(--bg-card-2); padding:10px; border-radius:10px; border:1px solid var(--border);">
           <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
@@ -460,94 +729,85 @@
       </div>
     </div>
 
-    <!-- Preset Meal Plans -->
     <div class="card">
       <div class="card-title"><span>🍱 Готовые рационы на день (в 1 клик)</span></div>
       <div class="grid-2" id="meal-presets"></div>
     </div>
 
-    <!-- Food Catalog & Eaten List -->
     <div class="card">
       <div class="card-title">
         <span>🍽 Съедено сегодня</span>
-        <button class="btn btn-sm btn-ghost" onclick="clearMeals()">Очистить день</button>
+        <button class="btn btn-sm btn-ghost" onclick="clearMeals()">Очистить</button>
       </div>
       <div id="eaten-list" style="margin-bottom:12px;"></div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
         <span style="font-size:13px; font-weight:700;">База блюд и продуктов:</span>
-        <input type="text" id="food-search" placeholder="🔍 Поиск блюда..." style="max-width:210px; padding:6px 10px; font-size:13px;" oninput="renderNutrition()">
+        <input type="text" id="food-search" placeholder="🔍 Поиск блюда..." style="max-width:220px; padding:6px 10px; font-size:13px;" oninput="renderNutrition()">
       </div>
       <div class="chips" id="food-filter-chips"></div>
       <div id="food-catalog"></div>
     </div>
 
-    <!-- Nutrition History -->
     <div class="card" id="nutrition-history-card" style="display:none;">
       <div class="card-title"><span>📅 Архив питания за прошлые дни</span></div>
       <div id="nutrition-history-list"></div>
     </div>
   </section>
 
-  <!-- ==================== TAB 4: PROGRESS & ANALYTICS ==================== -->
   <section id="tab-progress" class="tab-panel">
-    <!-- Attendance Heatmap & Streak -->
     <div class="card">
       <div class="card-title">
         <span>🔥 Календарь посещений (28 дней)</span>
-        <span id="streak-badge" style="font-size:12px; color:var(--accent-2); font-weight:800;">Всего тренировок: 0</span>
+        <span id="streak-badge" style="font-size:12px; color:var(--accent-2); font-weight:800;">Тренировок: 0</span>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; text-align:center; font-size:11px; color:var(--text-muted); font-weight:700;">
+      <div style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; text-align:center; font-size:11px; color:var(--text-muted); font-weight:700;">
         <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
       </div>
       <div class="heatmap-grid" id="attendance-heatmap"></div>
     </div>
 
-    <!-- Exercise PR & Progression Chart -->
     <div class="card">
       <div class="card-title"><span>🏅 Личные рекорды (PR) и прогресс весов</span></div>
-      <div style="margin-bottom:10px;">
+      <div class="field-wrap" style="margin-bottom:10px;">
         <label>Выбери упражнение для графика</label>
         <div id="pr-exercise-select-wrap"></div>
       </div>
       <div id="ex-pr-stats" class="grid-3" style="margin-bottom:10px;"></div>
-      <div id="ex-chart-box" style="background:#090e1a; border-radius:12px; padding:12px; border:1px solid var(--border);"></div>
+      <div id="ex-chart-box" style="background:var(--bg-card-2); border-radius:12px; padding:12px; border:1px solid var(--border);"></div>
     </div>
 
-    <!-- Body Weight & Waist -->
     <div class="card">
       <div class="card-title"><span>⚖️ Вес тела и замеры</span></div>
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <input type="number" step="0.1" id="new-weight-input" placeholder="Утренний вес (кг)">
+      <div class="grid-3" style="margin-bottom:12px;">
+        <input type="number" step="0.1" id="new-weight-input" placeholder="Вес (кг)">
         <input type="number" step="0.5" id="new-waist-input" placeholder="Талия (см)">
         <button class="btn" onclick="logBodyStats()">Записать</button>
       </div>
-      <div id="weight-chart-box" style="background:#090e1a; border-radius:12px; padding:12px; border:1px solid var(--border);"></div>
+      <div id="weight-chart-box" style="background:var(--bg-card-2); border-radius:12px; padding:12px; border:1px solid var(--border);"></div>
       <div id="body-history-list" style="margin-top:10px;"></div>
     </div>
 
-    <!-- Workout & Cardio Log -->
     <div class="card">
       <div class="card-title"><span>🏆 Журнал тренировок и кардио</span></div>
       <div id="workout-history-list"></div>
     </div>
   </section>
 
-  <!-- ==================== TAB 5: RECOVERY & GUIDE ==================== -->
   <section id="tab-guide" class="tab-panel">
     <div class="card">
       <div class="card-title"><span>🩹 Навигатор: «Если болит или тянет»</span></div>
       <div class="chips">
         <button class="chip active" onclick="showPainAdvice('doms', this)">Тянет мышцы на 2-й день</button>
-        <button class="chip" onclick="showPainAdvice('joint', this)">Резкая боль в суставе/связке</button>
+        <button class="chip" onclick="showPainAdvice('joint', this)">Резкая боль в суставе</button>
         <button class="chip" onclick="showPainAdvice('back', this)">Забилась поясница</button>
         <button class="chip" onclick="showPainAdvice('shoulder', this)">Дискомфорт в плече</button>
       </div>
-      <div id="pain-advice-box" style="background:var(--bg-card-2); padding:12px; border-radius:10px; font-size:13px;"></div>
+      <div id="pain-advice-box" style="background:var(--bg-card-2); border:1px solid var(--border); padding:12px; border-radius:10px; font-size:13px;"></div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🧘 Чек-лист восстановления и растяжки</span></div>
+      <div class="card-title"><span>🧘 Чек-лист восстановления</span></div>
       <div id="recovery-checklist"></div>
     </div>
 
@@ -557,48 +817,47 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 6: PROFILE & PWA ==================== -->
   <section id="tab-profile" class="tab-panel">
     <div class="card">
-      <div class="card-title"><span>👤 Мои параметры, КБЖУ и пульсовые зоны</span></div>
+      <div class="card-title"><span>👤 Мои параметры и расчёт КБЖУ</span></div>
       <div class="grid-2">
-        <div>
+        <div class="field-wrap">
           <label>Пол</label>
           <div id="prof-gender-wrap"></div>
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Возраст (лет)</label>
           <input type="number" id="prof-age" value="28">
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Вес (кг)</label>
           <input type="number" id="prof-weight" value="78">
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Рост (см)</label>
           <input type="number" id="prof-height" value="178">
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Цель</label>
           <div id="prof-goal-wrap"></div>
         </div>
-        <div>
+        <div class="field-wrap">
           <label>Уровень подготовки</label>
           <div id="prof-level-wrap"></div>
         </div>
       </div>
       <button class="btn btn-block" style="margin-top:12px;" onclick="saveProfile()">💾 Сохранить и пересчитать норму</button>
-
       <div id="hr-zones-box" style="margin-top:12px;"></div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>📱 Установка на телефон (PWA / APK) и Бэкап</span></div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
-        Открой файл в Chrome (Android) или Safari (iPhone) и нажми <b>«Добавить на главный экран»</b> — он установится как отдельное приложение.
-      </p>
+      <div class="card-title"><span>🎨 Оформление и резервная копия</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="setTheme('dark')">🌙 Ночная тема</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="setTheme('light')">☀️ Дневная тема</button>
+      </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-ghost" style="flex:1;" onclick="exportBackup()">⬇ Скачать бэкап (JSON)</button>
+        <button class="btn btn-ghost" style="flex:1;" onclick="exportBackup()">⬇ Скачать бэкап</button>
         <label class="btn btn-ghost" style="flex:1; margin:0; cursor:pointer;">
           ⬆ Загрузить бэкап
           <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
@@ -606,10 +865,8 @@
       </div>
     </div>
   </section>
-
 </div>
 
-<!-- Floating Rest Timer -->
 <div class="timer-bar" id="rest-timer-bar">
   <div>
     <div style="font-size:11px; color:var(--text-muted); font-weight:700;">ОТДЫХ МЕЖДУ ПОДХОДАМИ</div>
@@ -622,7 +879,6 @@
   </div>
 </div>
 
-<!-- Bottom Navigation -->
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="switchTab('workout', this)"><span class="ico">🏋️</span>Тренировка</button>
   <button class="nav-btn" onclick="switchTab('muscles', this)"><span class="ico">🧬</span>Мышцы/HIIT</button>
@@ -632,38 +888,32 @@
   <button class="nav-btn" onclick="switchTab('profile', this)"><span class="ico">👤</span>Профиль</button>
 </nav>
 
-<!-- ==================== MODALS ==================== -->
-
-<!-- Modal: Tools (1RM + Barbell Plates) -->
 <div class="modal-backdrop" id="modal-tools" onclick="closeModalOnBg(event, 'modal-tools')">
   <div class="modal">
     <div class="card-title">
       <span>🧮 Калькуляторы атлета</span>
       <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-tools')">✕</button>
     </div>
-
-    <div style="font-weight:700; font-size:14px; margin-bottom:6px;">1. Калькулятор разового максимума (1RM) и рабочих весов</div>
+    <div style="font-weight:700; font-size:14px; margin-bottom:6px;">1. Калькулятор разового максимума (1RM)</div>
     <div class="grid-2">
-      <div>
+      <div class="field-wrap">
         <label>Рабочий вес (кг)</label>
         <input type="number" id="calc-1rm-w" value="60" oninput="calc1RM()">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Повторений сделано</label>
         <input type="number" id="calc-1rm-r" value="8" min="1" max="30" oninput="calc1RM()">
       </div>
     </div>
     <div id="calc-1rm-result" style="margin-top:8px;"></div>
-
-    <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;">
-
+    <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;">
     <div style="font-weight:700; font-size:14px; margin-bottom:6px;">2. Калькулятор блинов на штангу</div>
     <div class="grid-2">
-      <div>
+      <div class="field-wrap">
         <label>Нужный вес штанги (кг)</label>
         <input type="number" id="plate-target" value="65" step="2.5" oninput="calcPlates()">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Вес грифа (кг)</label>
         <div id="plate-bar-wrap"></div>
       </div>
@@ -672,7 +922,6 @@
   </div>
 </div>
 
-<!-- Modal: Cardio Session Logger -->
 <div class="modal-backdrop" id="modal-cardio" onclick="closeModalOnBg(event, 'modal-cardio')">
   <div class="modal">
     <div class="card-title">
@@ -680,65 +929,63 @@
       <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-cardio')">✕</button>
     </div>
     <div class="grid-2">
-      <div>
+      <div class="field-wrap">
         <label>Тренажёр / активность</label>
         <div id="cardio-type-wrap"></div>
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Длительность (минут)</label>
         <input type="number" id="cardio-mins" value="25" min="5" max="180">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Дистанция (км, опц.)</label>
         <input type="number" step="0.1" id="cardio-dist" placeholder="3.2">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Средний пульс (уд/мин)</label>
         <input type="number" id="cardio-hr" placeholder="135">
       </div>
     </div>
-    <button class="btn btn-green btn-block" style="margin-top:12px;" onclick="saveCardioSession()">✅ Сохранить кардио в журнал</button>
+    <button class="btn btn-green btn-block" style="margin-top:12px;" onclick="saveCardioSession()">✅ Сохранить кардио</button>
   </div>
 </div>
 
-<!-- Modal: Custom Food Creator -->
 <div class="modal-backdrop" id="modal-custom-food" onclick="closeModalOnBg(event, 'modal-custom-food')">
   <div class="modal">
     <div class="card-title">
-      <span>🍳 Добавить своё блюдо в базу</span>
+      <span>🍳 Добавить своё блюдо</span>
       <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-custom-food')">✕</button>
     </div>
     <div class="grid-2">
-      <div style="grid-column: span 2;">
+      <div class="field-wrap" style="grid-column: 1 / -1;">
         <label>Название блюда</label>
         <input type="text" id="cf-name" placeholder="Напр. Творожная запеканка 200г">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Категория</label>
         <div id="cf-cat-wrap"></div>
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Калории (ккал)</label>
         <input type="number" id="cf-kcal" placeholder="320">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Белки (г)</label>
         <input type="number" id="cf-p" placeholder="28">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Жиры (г)</label>
         <input type="number" id="cf-f" placeholder="9">
       </div>
-      <div>
+      <div class="field-wrap">
         <label>Углеводы (г)</label>
         <input type="number" id="cf-c" placeholder="30">
       </div>
     </div>
-    <button class="btn btn-green btn-block" style="margin-top:12px;" onclick="saveCustomFood()">Сохранить и добавить в дневник</button>
+    <button class="btn btn-green btn-block" style="margin-top:12px;" onclick="saveCustomFood()">Сохранить и добавить</button>
   </div>
 </div>
 
-<!-- Modal: Exercise Catalog -->
 <div class="modal-backdrop" id="modal-catalog" onclick="closeModalOnBg(event, 'modal-catalog')">
   <div class="modal">
     <div class="card-title">
@@ -750,7 +997,6 @@
   </div>
 </div>
 
-<!-- Modal: Custom Workout Builder -->
 <div class="modal-backdrop" id="modal-builder" onclick="closeModalOnBg(event, 'modal-builder')">
   <div class="modal">
     <div class="card-title">
@@ -758,10 +1004,10 @@
       <button class="btn btn-sm btn-ghost" onclick="closeModal('modal-builder')">✕</button>
     </div>
     <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-      Создай свою программу или объедини соседние упражнения текущего дня в <b>Суперсет</b> (выполняются подряд без отдыха).
+      Создай свою программу или объедини соседние упражнения текущего дня в <b>Суперсет</b>.
     </p>
     <div style="display:flex; gap:8px; margin-bottom:12px;">
-      <input type="text" id="new-prog-name" placeholder="Название новой программы (напр. Моя база)">
+      <input type="text" id="new-prog-name" placeholder="Название программы">
       <button class="btn btn-green" onclick="createCustomProgram()">Создать</button>
     </div>
     <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Порядок упражнений в текущем дне:</div>
@@ -769,7 +1015,6 @@
   </div>
 </div>
 
-<!-- Modal: Shopping List -->
 <div class="modal-backdrop" id="modal-shopping" onclick="closeModalOnBg(event, 'modal-shopping')">
   <div class="modal">
     <div class="card-title">
@@ -786,32 +1031,37 @@
 </div>
 
 <script>
-// ==================== CUSTOM SELECT ENGINE ====================
-const customSelectValues = {};
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.body.classList.toggle("light-theme", isLight);
+  const btn = document.getElementById("theme-toggle");
+  if (btn) btn.textContent = isLight ? "☀️" : "🌙";
+  const meta = document.getElementById("meta-theme-color");
+  if (meta) meta.setAttribute("content", isLight ? "#f1f5f9" : "#0b1120");
+}
+function setTheme(theme) { state.theme = theme; saveState(); applyTheme(theme); }
+function toggleTheme() { setTheme(state.theme === "light" ? "dark" : "light"); }
 
+const customSelectValues = {};
 function renderCustomSelect(containerId, options, selectedValue, onChangeCb) {
   const wrap = document.getElementById(containerId);
   if (!wrap) return;
   customSelectValues[containerId] = selectedValue;
   const currentOpt = options.find(o => String(o.value) === String(selectedValue)) || options[0];
-
   wrap.innerHTML = `
     <div class="c-select" id="cs-${containerId}">
       <button type="button" class="c-select-btn" onclick="toggleCustomSelect(event, 'cs-${containerId}')">
-        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${currentOpt ? currentOpt.label : ""}</span>
+        <span class="cs-label">${currentOpt ? currentOpt.label : ""}</span>
         <span class="c-select-arrow">▼</span>
       </button>
       <div class="c-select-menu">
         ${options.map(o => `
           <div class="c-select-opt ${String(o.value) === String(selectedValue) ? "selected" : ""}"
-               data-val="${String(o.value).replace(/"/g, '&quot;')}">
-            ${o.label}
-          </div>
+               data-val="${String(o.value).replace(/"/g, '&quot;')}">${o.label}</div>
         `).join("")}
       </div>
     </div>
   `;
-
   wrap.querySelectorAll(".c-select-opt").forEach(el => {
     el.onclick = function(e) {
       e.stopPropagation();
@@ -823,7 +1073,6 @@ function renderCustomSelect(containerId, options, selectedValue, onChangeCb) {
     };
   });
 }
-
 function toggleCustomSelect(e, csId) {
   e.stopPropagation();
   const target = document.getElementById(csId);
@@ -831,36 +1080,12 @@ function toggleCustomSelect(e, csId) {
   document.querySelectorAll(".c-select.open").forEach(s => s.classList.remove("open"));
   if (!wasOpen) target.classList.add("open");
 }
-
 document.addEventListener("click", () => {
   document.querySelectorAll(".c-select.open").forEach(s => s.classList.remove("open"));
 });
 
-// ==================== PWA MANIFEST & ICON ====================
-(function initPWA() {
-  try {
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0f172a"/><path d="M130 270 L240 120 L225 235 L380 235 L265 395 L285 270 Z" fill="#38bdf8"/></svg>`;
-    const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
-    const manifest = {
-      name: "Фитнес-Старт MAX",
-      short_name: "ФитнесСтарт",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#0b1120",
-      theme_color: "#0f172a",
-      icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
-    const link = document.getElementById("pwa-manifest");
-    if (link) link.href = URL.createObjectURL(blob);
-  } catch (e) {}
-})();
-
-// ==================== AUDIO & VIBRATION ENGINE ====================
 function notifySignal(freq = 880, duration = 0.18, count = 1) {
-  try {
-    if (navigator.vibrate) navigator.vibrate(count > 1 ? [180, 90, 180] : 150);
-  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate(count > 1 ? [180, 90, 180] : 150); } catch (e) {}
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
@@ -880,7 +1105,6 @@ function notifySignal(freq = 880, duration = 0.18, count = 1) {
   } catch (e) {}
 }
 
-// ==================== DATABASE ====================
 const EXERCISES_DB = [
   { id: "leg_press", name: "Жим ногами в тренажёре", muscle: "Ноги", level: "beginner", sets: 3, reps: "12–15", defaultReps: 12, rest: 90, alt: "goblet_squat",
     tech: "Поставь стопы на ширине плеч по центру платформы. Опускай платформу до угла 90° в коленях, не отрывая поясницу и таз от спинки. Выжимай пятками, не выключая колени полностью.",
@@ -1026,10 +1250,9 @@ const GUIDE_TOPICS = [
   { q: "4. Спортивное питание: что реально работает?", a: "<b>1. Креатин моногидрат (5 г в день):</b> повышает силовую выносливость и наливает мышцы водой.<br><b>2. Сывороточный протеин:</b> просто удобная еда в порошке, если не добираешь белок из мяса и творога.<br><b>3. Омега-3 и Витамин D3:</b> поддержка суставов и иммунитета.<br><i>Жиросжигатели, BCAA и тестобустеры новичку не нужны.</i>" }
 ];
 
-// ==================== STATE MANAGEMENT ====================
 const todayStr = new Date().toISOString().slice(0, 10);
-
 const DEFAULT_STATE = {
+  theme: "dark",
   currentDate: todayStr,
   profile: { gender: "male", age: 28, weight: 78, height: 178, goal: "maintain", level: "beginner" },
   programs: JSON.parse(JSON.stringify(DEFAULT_PROGRAMS)),
@@ -1053,18 +1276,13 @@ const DEFAULT_STATE = {
 };
 
 let state = loadState();
-
-function getAllFoods() {
-  return [...state.customFoods, ...DEFAULT_FOODS_DB];
-}
-
+function getAllFoods() { return [...state.customFoods, ...DEFAULT_FOODS_DB]; }
 function loadState() {
   try {
     const raw = localStorage.getItem("fitness_start_max_v1");
     if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
     const parsed = JSON.parse(raw);
     const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
-
     if (merged.currentDate && merged.currentDate !== todayStr) {
       if (merged.mealsToday && merged.mealsToday.length > 0) {
         const allF = [...(merged.customFoods || []), ...DEFAULT_FOODS_DB];
@@ -1087,20 +1305,13 @@ function loadState() {
     return JSON.parse(JSON.stringify(DEFAULT_STATE));
   }
 }
+function saveState() { try { localStorage.setItem("fitness_start_max_v1", JSON.stringify(state)); } catch (e) {} }
 
-function saveState() {
-  try {
-    localStorage.setItem("fitness_start_max_v1", JSON.stringify(state));
-  } catch (e) {}
-}
-
-// ==================== NAVIGATION & MODALS ====================
 function switchTab(tabName, btnEl) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
   document.getElementById("tab-" + tabName).classList.add("active");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
-
   if (tabName === "muscles") renderMuscleMap();
   if (tabName === "food") renderNutrition();
   if (tabName === "progress") renderProgress();
@@ -1139,23 +1350,15 @@ function openModal(id) {
   if (id === "modal-builder") renderBuilder();
   if (id === "modal-shopping") generateShoppingList(3);
 }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove("open");
-}
-
-function closeModalOnBg(e, id) {
-  if (e.target.id === id) closeModal(id);
-}
-
-// ==================== PROFILE, KBJU & HR ZONES ====================
 function calcTargets() {
   const p = state.profile;
   let bmr = 10 * p.weight + 6.25 * p.height - 5 * p.age + (p.gender === "male" ? 5 : -161);
   let tdee = Math.round(bmr * 1.45);
   if (p.goal === "cut") tdee = Math.round(tdee * 0.85);
   if (p.goal === "bulk") tdee = Math.round(tdee * 1.15);
-
   const prot = Math.round(p.weight * (p.goal === "cut" ? 2.0 : 1.8));
   const fat = Math.round(p.weight * 0.9);
   const carb = Math.max(60, Math.round((tdee - prot * 4 - fat * 9) / 4));
@@ -1166,55 +1369,25 @@ function calcTargets() {
 function renderHRZones() {
   const age = Number(state.profile.age) || 28;
   const maxHR = 220 - age;
-  const z2Low = Math.round(maxHR * 0.6);
-  const z2High = Math.round(maxHR * 0.7);
-  const z3Low = Math.round(maxHR * 0.7);
-  const z3High = Math.round(maxHR * 0.8);
-  const z4Low = Math.round(maxHR * 0.8);
-  const z4High = Math.round(maxHR * 0.9);
-
   document.getElementById("hr-zones-box").innerHTML = `
-    <div style="font-size:13px; font-weight:700; margin-bottom:6px;">❤️ Твои пульсовые зоны (Макс. пульс ~${maxHR} уд/мин)</div>
+    <div style="font-size:13px; font-weight:700; margin-bottom:6px;">❤️ Твои пульсовые зоны (Макс. ~${maxHR} уд/мин)</div>
     <div class="grid-3">
-      <div class="stat-box">
-        <div class="stat-val" style="font-size:15px; color:var(--accent-2);">${z2Low}–${z2High}</div>
-        <div class="stat-lbl">Жиросжигание / Лёгкое кардио</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" style="font-size:15px; color:var(--warn);">${z3Low}–${z3High}</div>
-        <div class="stat-lbl">Аэробная выносливость</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" style="font-size:15px; color:var(--danger);">${z4Low}–${z4High}</div>
-        <div class="stat-lbl">HIIT / Высокий темп</div>
-      </div>
+      <div class="stat-box"><div class="stat-val" style="font-size:15px; color:var(--accent-2);">${Math.round(maxHR*0.6)}–${Math.round(maxHR*0.7)}</div><div class="stat-lbl">Жиросжигание</div></div>
+      <div class="stat-box"><div class="stat-val" style="font-size:15px; color:var(--warn);">${Math.round(maxHR*0.7)}–${Math.round(maxHR*0.8)}</div><div class="stat-lbl">Выносливость</div></div>
+      <div class="stat-box"><div class="stat-val" style="font-size:15px; color:var(--danger);">${Math.round(maxHR*0.8)}–${Math.round(maxHR*0.9)}</div><div class="stat-lbl">HIIT / Темп</div></div>
     </div>
   `;
 }
 
 function loadProfileUI() {
   const p = state.profile;
-  renderCustomSelect("prof-gender-wrap", [
-    { value: "male", label: "Мужской" },
-    { value: "female", label: "Женский" }
-  ], p.gender, (v) => { state.profile.gender = v; });
-
+  renderCustomSelect("prof-gender-wrap", [{ value: "male", label: "Мужской" }, { value: "female", label: "Женский" }], p.gender, (v) => { state.profile.gender = v; });
   document.getElementById("prof-age").value = p.age;
   document.getElementById("prof-weight").value = p.weight;
   document.getElementById("prof-height").value = p.height;
-
-  renderCustomSelect("prof-goal-wrap", [
-    { value: "cut", label: "Похудение (-15% ккал)" },
-    { value: "maintain", label: "Поддержание и тонус" },
-    { value: "bulk", label: "Набор мышечной массы (+15%)" }
-  ], p.goal, (v) => { state.profile.goal = v; });
-
-  renderCustomSelect("prof-level-wrap", [
-    { value: "beginner", label: "Новичок (0–6 мес)" },
-    { value: "advanced", label: "Опытный (6+ мес)" }
-  ], p.level, (v) => { state.profile.level = v; });
-
-  document.getElementById("level-toggle").textContent = p.level === "beginner" ? "Новичок" : "Опытный";
+  renderCustomSelect("prof-goal-wrap", [{ value: "cut", label: "Похудение (-15% ккал)" }, { value: "maintain", label: "Поддержание и тонус" }, { value: "bulk", label: "Набор массы (+15%)" }], p.goal, (v) => { state.profile.goal = v; });
+  renderCustomSelect("prof-level-wrap", [{ value: "beginner", label: "Новичок (0–6 мес)" }, { value: "advanced", label: "Опытный (6+ мес)" }], p.level, (v) => { state.profile.level = v; });
+  document.getElementById("level-toggle").textContent = (p.level === "beginner" ? "Новичок" : "Опытный") + " ▾";
   renderHRZones();
 }
 
@@ -1225,59 +1398,43 @@ function saveProfile() {
   state.profile.height = Number(document.getElementById("prof-height").value) || 175;
   state.profile.goal = customSelectValues["prof-goal-wrap"] || state.profile.goal;
   state.profile.level = customSelectValues["prof-level-wrap"] || state.profile.level;
+  if (state.profile.level === "beginner" && state.activeProgram === "upper_lower_adv") { state.activeProgram = "fullbody_beg"; state.activeDayIndex = 0; }
+  else if (state.profile.level === "advanced" && state.activeProgram === "fullbody_beg") { state.activeProgram = "upper_lower_adv"; state.activeDayIndex = 0; }
+  saveState(); loadProfileUI(); populateProgramSelectors(); renderWorkout(); renderNutrition();
+  alert("Профиль сохранён! Норма КБЖУ и пульсовые зоны обновлены.");
+}
 
-  if (state.profile.level === "beginner" && state.activeProgram === "upper_lower_adv") {
+function toggleLevel() {
+  const nextLvl = state.profile.level === "beginner" ? "advanced" : "beginner";
+  state.profile.level = nextLvl;
+  customSelectValues["prof-level-wrap"] = nextLvl;
+  if (nextLvl === "beginner" && state.activeProgram === "upper_lower_adv") {
     state.activeProgram = "fullbody_beg";
     state.activeDayIndex = 0;
-  } else if (state.profile.level === "advanced" && state.activeProgram === "fullbody_beg") {
+  } else if (nextLvl === "advanced" && state.activeProgram === "fullbody_beg") {
     state.activeProgram = "upper_lower_adv";
     state.activeDayIndex = 0;
   }
-
   saveState();
   loadProfileUI();
   populateProgramSelectors();
   renderWorkout();
   renderNutrition();
-  alert("Профиль сохранён! Норма КБЖУ и пульсовые зоны обновлены.");
 }
 
-function toggleLevel() {
-  state.profile.level = state.profile.level === "beginner" ? "advanced" : "beginner";
-  saveProfile();
-}
-
-// ==================== WORKOUTS ====================
 function populateProgramSelectors() {
-  const progOptions = Object.keys(state.programs).map(key => ({
-    value: key,
-    label: state.programs[key].name
-  }));
+  const progOptions = Object.keys(state.programs).map(key => ({ value: key, label: state.programs[key].name }));
   renderCustomSelect("program-select-wrap", progOptions, state.activeProgram, (newProg) => {
-    state.activeProgram = newProg;
-    state.activeDayIndex = 0;
-    saveState();
-    populateProgramSelectors();
-    renderWorkout();
+    state.activeProgram = newProg; state.activeDayIndex = 0; saveState(); populateProgramSelectors(); renderWorkout();
   });
-
   const prog = state.programs[state.activeProgram] || state.programs.fullbody_beg;
-  const dayOptions = prog.days.map((d, idx) => ({
-    value: String(idx),
-    label: d.title
-  }));
+  const dayOptions = prog.days.map((d, idx) => ({ value: String(idx), label: d.title }));
   renderCustomSelect("day-select-wrap", dayOptions, String(state.activeDayIndex), (newDay) => {
-    state.activeDayIndex = Number(newDay) || 0;
-    saveState();
-    renderWorkout();
+    state.activeDayIndex = Number(newDay) || 0; saveState(); renderWorkout();
   });
 }
 
-function toggleWarmup() {
-  const el = document.getElementById("warmup-list");
-  el.style.display = el.style.display === "none" ? "block" : "none";
-}
-
+function toggleWarmup() { const el = document.getElementById("warmup-list"); el.style.display = el.style.display === "none" ? "block" : "none"; }
 function renderWarmup() {
   const list = document.getElementById("warmup-list");
   list.innerHTML = "";
@@ -1288,254 +1445,157 @@ function renderWarmup() {
     const div = document.createElement("div");
     div.className = "checklist-item" + (checked ? " checked" : "");
     div.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""}><span>${step}</span>`;
-    div.onclick = () => {
-      state.warmupDone[idx] = !state.warmupDone[idx];
-      saveState();
-      renderWarmup();
-    };
+    div.onclick = () => { state.warmupDone[idx] = !state.warmupDone[idx]; saveState(); renderWarmup(); };
     list.appendChild(div);
   });
-  document.getElementById("warmup-status").textContent = `${doneCount}/${WARMUP_STEPS.length} готово ▾`;
+  document.getElementById("warmup-status").textContent = `${doneCount}/${WARMUP_STEPS.length} ▾`;
 }
 
-function getExerciseById(id) {
-  return EXERCISES_DB.find(e => e.id === id) || EXERCISES_DB[0];
-}
-
+function getExerciseById(id) { return EXERCISES_DB.find(e => e.id === id) || EXERCISES_DB[0]; }
 function ensureSetState(setKey, ex) {
   const arr = state.doneSets[setKey];
   if (!Array.isArray(arr) || arr.length !== ex.sets || typeof arr[0] !== "object") {
-    state.doneSets[setKey] = Array.from({ length: ex.sets }, () => ({
-      done: false,
-      reps: ex.defaultReps || 12
-    }));
+    state.doneSets[setKey] = Array.from({ length: ex.sets }, () => ({ done: false, reps: ex.defaultReps || 12 }));
   }
 }
 
 function renderWorkout() {
-  saveState();
-  renderWarmup();
-
+  saveState(); renderWarmup();
   const prog = state.programs[state.activeProgram];
   const day = prog.days[state.activeDayIndex];
   const container = document.getElementById("workout-exercises");
   container.innerHTML = "";
-
   day.exercises.forEach((exId, exIdx) => {
     const ex = getExerciseById(exId);
     const setKey = `${state.activeProgram}_${state.activeDayIndex}_${exIdx}`;
     const prevKey = `${state.activeProgram}_${state.activeDayIndex}_${exIdx - 1}`;
     const isSupersetStart = !!state.supersets[setKey];
     const isSupersetPart = !!state.supersets[prevKey];
-
     ensureSetState(setKey, ex);
-
     const wVal = state.weights[ex.id] || "";
     const lp = state.lastPerf[ex.id];
     const allDone = state.doneSets[setKey].every(s => s.done);
-
     const card = document.createElement("div");
     card.className = "ex-card" + ((isSupersetStart || isSupersetPart) ? " superset" : "");
-
     let setsPillsHtml = "";
     for (let s = 0; s < ex.sets; s++) {
       const st = state.doneSets[setKey][s];
       setsPillsHtml += `
         <div class="set-pill ${st.done ? "done" : ""}">
           <span style="font-size:10px; color:var(--text-muted); font-weight:700;">#${s + 1}</span>
-          <input type="number" class="set-rep-input" value="${st.reps}" min="1" max="120" title="Повторения" onchange="updateSetReps('${setKey}', ${s}, this.value)">
+          <input type="number" class="set-rep-input" value="${st.reps}" min="1" max="120" onchange="updateSetReps('${setKey}', ${s}, this.value)">
           <button class="set-check-btn ${st.done ? "done" : ""}" onclick="toggleSet('${setKey}', ${s}, ${ex.rest}, ${isSupersetStart})">${st.done ? "✓" : "○"}</button>
-        </div>
-      `;
+        </div>`;
     }
-
     card.innerHTML = `
-      ${isSupersetStart ? `<div class="superset-badge">⚡ СУПЕРСЕТ (сразу после этого → следующее упражнение)</div>` : ""}
-      ${isSupersetPart ? `<div class="superset-badge">⚡ ВТОРОЕ В СУПЕРСЕТЕ (отдых после него)</div>` : ""}
+      ${isSupersetStart ? `<div class="superset-badge">⚡ СУПЕРСЕТ (сразу → следующее упр.)</div>` : ""}
+      ${isSupersetPart ? `<div class="superset-badge">⚡ ВТОРОЕ В СУПЕРСЕТЕ</div>` : ""}
       <div class="ex-header">
-        <div>
+        <div style="min-width:0; flex:1;">
           <div class="ex-name">${ex.name}</div>
-          <div class="ex-meta">Группа: <b>${ex.muscle}</b> • Цель: ${ex.sets} × ${ex.reps} • Отдых ${ex.rest}с</div>
+          <div class="ex-meta">Группа: <b>${ex.muscle}</b> • ${ex.sets} × ${ex.reps} • Отдых ${ex.rest}с</div>
           ${lp ? `<div class="last-perf-badge">🕒 Прошлый раз (${lp.date}): <b>${lp.weight || 0} кг</b> × ${lp.repsArr.join(", ")}</div>` : ""}
         </div>
-        <div style="display:flex; gap:5px;">
-          <button class="btn btn-sm btn-ghost" title="Техника" onclick="toggleTech('tech-${exIdx}')">ℹ️</button>
-          <button class="btn btn-sm btn-ghost" title="Заменить тренажёр" onclick="swapExercise(${exIdx})">🔄</button>
-          <button class="btn btn-sm btn-ghost" title="Удалить" onclick="removeExerciseFromDay(${exIdx})">✕</button>
+        <div style="display:flex; gap:4px; flex-shrink:0;">
+          <button class="btn btn-sm btn-ghost" onclick="toggleTech('tech-${exIdx}')">ℹ️</button>
+          <button class="btn btn-sm btn-ghost" onclick="swapExercise(${exIdx})">🔄</button>
+          <button class="btn btn-sm btn-ghost" onclick="removeExerciseFromDay(${exIdx})">✕</button>
         </div>
       </div>
-
       <div class="sets-row">
-        <div style="width:86px;">
-          <input type="number" step="0.5" placeholder="Вес (кг)" value="${wVal}" onchange="updateExWeight('${ex.id}', this.value)" style="padding:7px 8px; font-size:13px; font-weight:700;">
-        </div>
+        <div style="width:82px;"><input type="number" step="0.5" placeholder="Вес (кг)" value="${wVal}" onchange="updateExWeight('${ex.id}', this.value)" style="padding:7px 8px; font-size:13px; font-weight:700;"></div>
         ${setsPillsHtml}
       </div>
-
-      ${allDone ? `<div style="margin-top:8px; font-size:12px; color:var(--accent-2); font-weight:700;">💡 Все подходы закрыты! В следующий раз добавь +2.5 кг или +1 повтор.</div>` : ""}
-
+      ${allDone ? `<div style="margin-top:8px; font-size:12px; color:var(--accent-2); font-weight:700;">💡 Все подходы закрыты! В следующий раз +2.5 кг или +1 повтор.</div>` : ""}
       <div class="tech-box" id="tech-${exIdx}">
         <div style="margin-bottom:6px;"><b>✅ Техника:</b> ${ex.tech}</div>
-        <div style="color:#fca5a5;"><b>⚠️ Частая ошибка:</b> ${ex.err}</div>
-      </div>
-    `;
+        <div style="color:var(--danger);"><b>⚠️ Частая ошибка:</b> ${ex.err}</div>
+      </div>`;
     container.appendChild(card);
   });
 }
 
-function toggleTech(id) {
-  document.getElementById(id).classList.toggle("open");
-}
-
-function updateExWeight(exId, val) {
-  state.weights[exId] = Number(val);
-  saveState();
-}
-
-function updateSetReps(setKey, setIdx, val) {
-  state.doneSets[setKey][setIdx].reps = Number(val) || 1;
-  saveState();
-}
-
+function toggleTech(id) { document.getElementById(id).classList.toggle("open"); }
+function updateExWeight(exId, val) { state.weights[exId] = Number(val); saveState(); }
+function updateSetReps(setKey, setIdx, val) { state.doneSets[setKey][setIdx].reps = Number(val) || 1; saveState(); }
 function toggleSet(setKey, setIdx, restSec, isSupersetStart) {
   state.doneSets[setKey][setIdx].done = !state.doneSets[setKey][setIdx].done;
-  saveState();
-  renderWorkout();
+  saveState(); renderWorkout();
   if (state.doneSets[setKey][setIdx].done) {
-    if (isSupersetStart) {
-      notifySignal(660, 0.12, 1);
-    } else {
-      startRestTimer(restSec);
-    }
+    if (isSupersetStart) notifySignal(660, 0.12, 1);
+    else startRestTimer(restSec);
   }
 }
-
 function swapExercise(exIdx) {
   const day = state.programs[state.activeProgram].days[state.activeDayIndex];
   const curEx = getExerciseById(day.exercises[exIdx]);
-  if (curEx.alt) {
-    day.exercises[exIdx] = curEx.alt;
-    saveState();
-    renderWorkout();
-  }
+  if (curEx.alt) { day.exercises[exIdx] = curEx.alt; saveState(); renderWorkout(); }
 }
-
 function removeExerciseFromDay(exIdx) {
   const day = state.programs[state.activeProgram].days[state.activeDayIndex];
   if (day.exercises.length <= 1) return alert("В тренировке должно остаться хотя бы 1 упражнение.");
-  day.exercises.splice(exIdx, 1);
-  saveState();
-  renderWorkout();
+  day.exercises.splice(exIdx, 1); saveState(); renderWorkout();
 }
-
 function resetWorkoutChecks() {
   Object.keys(state.doneSets).forEach(k => {
-    if (k.startsWith(`${state.activeProgram}_${state.activeDayIndex}_`)) {
-      state.doneSets[k].forEach(s => { s.done = false; });
-    }
+    if (k.startsWith(`${state.activeProgram}_${state.activeDayIndex}_`)) state.doneSets[k].forEach(s => { s.done = false; });
   });
-  state.warmupDone = [false, false, false, false];
-  saveState();
-  renderWorkout();
+  state.warmupDone = [false, false, false, false]; saveState(); renderWorkout();
 }
-
 function finishWorkout() {
   const prog = state.programs[state.activeProgram];
   const day = prog.days[state.activeDayIndex];
   const shortDate = new Date().toLocaleDateString("ru-RU");
   let totalTonnage = 0;
-
   day.exercises.forEach((exId, exIdx) => {
     const ex = getExerciseById(exId);
     state.workedMuscles[ex.muscle] = (state.workedMuscles[ex.muscle] || 0) + 1;
     const setKey = `${state.activeProgram}_${state.activeDayIndex}_${exIdx}`;
     ensureSetState(setKey, ex);
-
     const completedSets = state.doneSets[setKey].filter(s => s.done);
     const repsArr = (completedSets.length > 0 ? completedSets : state.doneSets[setKey]).map(s => s.reps);
     const w = Number(state.weights[ex.id]) || 0;
-
     repsArr.forEach(r => { totalTonnage += r * (w > 0 ? w : 10); });
-
     if (completedSets.length > 0) {
       state.lastPerf[ex.id] = { weight: w, repsArr, date: shortDate };
       state.exHistory[ex.id] = state.exHistory[ex.id] || [];
       state.exHistory[ex.id].push({ date: shortDate, weight: w, maxReps: Math.max(...repsArr) });
     }
   });
-
-  state.workoutHistory.unshift({
-    isoDate: new Date().toISOString().slice(0, 10),
-    date: shortDate,
-    title: `${prog.name} — ${day.title}`,
-    tonnage: Math.round(totalTonnage),
-    type: "strength"
-  });
-
-  resetWorkoutChecks();
-  saveState();
-  notifySignal(880, 0.15, 2);
-  alert(`Тренировка сохранена! Тоннаж: ~${Math.round(totalTonnage)} кг. Прошлые результаты, карта мышц и календарь обновлены.`);
+  state.workoutHistory.unshift({ isoDate: new Date().toISOString().slice(0, 10), date: shortDate, title: `${prog.name} — ${day.title}`, tonnage: Math.round(totalTonnage), type: "strength" });
+  resetWorkoutChecks(); saveState(); notifySignal(880, 0.15, 2);
+  alert(`Тренировка сохранена! Тоннаж: ~${Math.round(totalTonnage)} кг.`);
 }
 
-// ==================== CARDIO LOGGER ====================
 function saveCardioSession() {
   const type = customSelectValues["cardio-type-wrap"] || "Беговая дорожка (ходьба в горку)";
   const mins = Number(document.getElementById("cardio-mins").value) || 20;
   const dist = document.getElementById("cardio-dist").value;
   const hr = document.getElementById("cardio-hr").value;
   const estKcal = Math.round(mins * (state.profile.weight * 0.11));
-
-  state.workoutHistory.unshift({
-    isoDate: new Date().toISOString().slice(0, 10),
-    date: new Date().toLocaleDateString("ru-RU"),
-    title: `🏃 Кардио: ${type} (${mins} мин${dist ? `, ${dist} км` : ""}${hr ? `, пульс ${hr}` : ""})`,
-    tonnage: estKcal,
-    type: "cardio"
-  });
-  saveState();
-  closeModal("modal-cardio");
-  alert(`Кардио записано (~${estKcal} ккал) и отмечено в календаре!`);
+  state.workoutHistory.unshift({ isoDate: new Date().toISOString().slice(0, 10), date: new Date().toLocaleDateString("ru-RU"), title: `🏃 Кардио: ${type} (${mins} мин${dist ? `, ${dist} км` : ""}${hr ? `, пульс ${hr}` : ""})`, tonnage: estKcal, type: "cardio" });
+  saveState(); closeModal("modal-cardio"); alert(`Кардио записано (~${estKcal} ккал)!`);
 }
 
-// ==================== REST TIMER ====================
-let restInterval = null;
-let restRemaining = 0;
-
+let restInterval = null, restRemaining = 0;
 function startRestTimer(seconds) {
-  clearInterval(restInterval);
-  restRemaining = seconds;
-  document.getElementById("rest-timer-bar").classList.add("active");
-  updateRestDisplay();
+  clearInterval(restInterval); restRemaining = seconds;
+  document.getElementById("rest-timer-bar").classList.add("active"); updateRestDisplay();
   restInterval = setInterval(() => {
-    restRemaining--;
-    updateRestDisplay();
+    restRemaining--; updateRestDisplay();
     if (restRemaining <= 0) {
-      clearInterval(restInterval);
-      notifySignal(920, 0.2, 3);
+      clearInterval(restInterval); notifySignal(920, 0.2, 3);
       document.getElementById("rest-timer-display").textContent = "ПОРА!";
       setTimeout(stopRestTimer, 3000);
     }
   }, 1000);
 }
-
-function adjustRestTimer(delta) {
-  restRemaining = Math.max(5, restRemaining + delta);
-  updateRestDisplay();
-}
-
-function stopRestTimer() {
-  clearInterval(restInterval);
-  document.getElementById("rest-timer-bar").classList.remove("active");
-}
-
+function adjustRestTimer(delta) { restRemaining = Math.max(5, restRemaining + delta); updateRestDisplay(); }
+function stopRestTimer() { clearInterval(restInterval); document.getElementById("rest-timer-bar").classList.remove("active"); }
 function updateRestDisplay() {
-  const m = String(Math.floor(restRemaining / 60)).padStart(2, "0");
-  const s = String(restRemaining % 60).padStart(2, "0");
-  document.getElementById("rest-timer-display").textContent = `${m}:${s}`;
+  document.getElementById("rest-timer-display").textContent = `${String(Math.floor(restRemaining / 60)).padStart(2, "0")}:${String(restRemaining % 60).padStart(2, "0")}`;
 }
 
-// ==================== CATALOG & BUILDER ====================
 function renderCatalog(filterMuscle) {
   const muscles = ["Все", "Ноги", "Ягодицы", "Грудь", "Спина", "Плечи", "Руки", "Пресс"];
   const chips = document.getElementById("catalog-muscle-chips");
@@ -1543,56 +1603,27 @@ function renderCatalog(filterMuscle) {
   muscles.forEach(m => {
     const b = document.createElement("button");
     b.className = "chip" + (m === filterMuscle ? " active" : "");
-    b.textContent = m;
-    b.onclick = () => renderCatalog(m);
-    chips.appendChild(b);
+    b.textContent = m; b.onclick = () => renderCatalog(m); chips.appendChild(b);
   });
-
   const list = document.getElementById("catalog-list");
   list.innerHTML = "";
   EXERCISES_DB.filter(e => filterMuscle === "Все" || e.muscle === filterMuscle).forEach(ex => {
     const item = document.createElement("div");
     item.className = "ex-card";
-    item.innerHTML = `
-      <div class="ex-header">
-        <div>
-          <div class="ex-name">${ex.name}</div>
-          <div class="ex-meta">${ex.muscle} • ${ex.level === "beginner" ? "Новичок" : "Опытный"}</div>
-        </div>
-        <button class="btn btn-sm btn-green" onclick="addExerciseToCurrentDay('${ex.id}')">+ Добавить</button>
-      </div>
-    `;
+    item.innerHTML = `<div class="ex-header"><div><div class="ex-name">${ex.name}</div><div class="ex-meta">${ex.muscle} • ${ex.level === "beginner" ? "Новичок" : "Опытный"}</div></div><button class="btn btn-sm btn-green" onclick="addExerciseToCurrentDay('${ex.id}')">+ Добавить</button></div>`;
     list.appendChild(item);
   });
 }
-
-function addExerciseToCurrentDay(exId) {
-  state.programs[state.activeProgram].days[state.activeDayIndex].exercises.push(exId);
-  saveState();
-  renderWorkout();
-  closeModal("modal-catalog");
-}
+function addExerciseToCurrentDay(exId) { state.programs[state.activeProgram].days[state.activeDayIndex].exercises.push(exId); saveState(); renderWorkout(); closeModal("modal-catalog"); }
 
 function createCustomProgram() {
   const name = document.getElementById("new-prog-name").value.trim();
   if (!name) return;
   const id = "custom_" + Date.now();
-  state.programs[id] = {
-    name,
-    days: [
-      { title: "День 1", exercises: ["leg_press", "chest_press_mach", "lat_pulldown"] },
-      { title: "День 2", exercises: ["rdl_db", "db_shoulder_press", "seated_row"] }
-    ]
-  };
-  state.activeProgram = id;
-  state.activeDayIndex = 0;
-  saveState();
-  populateProgramSelectors();
-  renderWorkout();
-  renderBuilder();
+  state.programs[id] = { name, days: [{ title: "День 1", exercises: ["leg_press", "chest_press_mach", "lat_pulldown"] }, { title: "День 2", exercises: ["rdl_db", "db_shoulder_press", "seated_row"] }] };
+  state.activeProgram = id; state.activeDayIndex = 0; saveState(); populateProgramSelectors(); renderWorkout(); renderBuilder();
   document.getElementById("new-prog-name").value = "";
 }
-
 function renderBuilder() {
   const day = state.programs[state.activeProgram].days[state.activeDayIndex];
   const box = document.getElementById("builder-day-list");
@@ -1602,39 +1633,14 @@ function renderBuilder() {
     const ssKey = `${state.activeProgram}_${state.activeDayIndex}_${idx}`;
     const isLinked = !!state.supersets[ssKey];
     const row = document.createElement("div");
-    row.className = "ex-card";
-    row.style.padding = "9px 11px";
-    row.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span style="font-size:13px; font-weight:700;">${idx + 1}. ${ex.name}</span>
-        <div style="display:flex; gap:4px;">
-          ${idx > 0 ? `<button class="btn btn-sm btn-ghost" onclick="moveExInDay(${idx}, -1)">↑</button>` : ""}
-          ${idx < day.exercises.length - 1 ? `<button class="btn btn-sm btn-ghost" onclick="moveExInDay(${idx}, 1)">↓</button>` : ""}
-          ${idx < day.exercises.length - 1 ? `<button class="btn btn-sm ${isLinked ? "btn-warn" : "btn-ghost"}" onclick="toggleSuperset('${ssKey}')">⚡ Суперсет</button>` : ""}
-        </div>
-      </div>
-    `;
+    row.className = "ex-card"; row.style.padding = "9px 11px";
+    row.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><span style="font-size:13px; font-weight:700;">${idx + 1}. ${ex.name}</span><div style="display:flex; gap:4px; flex-shrink:0;">${idx > 0 ? `<button class="btn btn-sm btn-ghost" onclick="moveExInDay(${idx}, -1)">↑</button>` : ""}${idx < day.exercises.length - 1 ? `<button class="btn btn-sm btn-ghost" onclick="moveExInDay(${idx}, 1)">↓</button>` : ""}${idx < day.exercises.length - 1 ? `<button class="btn btn-sm ${isLinked ? "btn-warn" : "btn-ghost"}" onclick="toggleSuperset('${ssKey}')">⚡</button>` : ""}</div></div>`;
     box.appendChild(row);
   });
 }
+function moveExInDay(idx, dir) { const arr = state.programs[state.activeProgram].days[state.activeDayIndex].exercises; [arr[idx], arr[idx + dir]] = [arr[idx + dir], arr[idx]]; saveState(); renderWorkout(); renderBuilder(); }
+function toggleSuperset(key) { state.supersets[key] = !state.supersets[key]; saveState(); renderWorkout(); renderBuilder(); }
 
-function moveExInDay(idx, dir) {
-  const arr = state.programs[state.activeProgram].days[state.activeDayIndex].exercises;
-  const target = idx + dir;
-  [arr[idx], arr[target]] = [arr[target], arr[idx]];
-  saveState();
-  renderWorkout();
-  renderBuilder();
-}
-
-function toggleSuperset(key) {
-  state.supersets[key] = !state.supersets[key];
-  saveState();
-  renderWorkout();
-  renderBuilder();
-}
-
-// ==================== MUSCLE MAP & HIIT ====================
 function renderMuscleMap() {
   const allGroups = ["Грудь", "Спина", "Ноги", "Ягодицы", "Плечи", "Руки", "Пресс"];
   document.querySelectorAll(".m-part").forEach(el => {
@@ -1644,96 +1650,52 @@ function renderMuscleMap() {
     if (cnt === 1) el.classList.add("worked-1");
     if (cnt >= 2) el.classList.add("worked-2");
   });
-
   const sumBox = document.getElementById("muscle-summary");
   sumBox.innerHTML = "";
   allGroups.forEach(g => {
     const cnt = state.workedMuscles[g] || 0;
     const div = document.createElement("div");
     div.className = "stat-box";
-    div.innerHTML = `
-      <div class="stat-val" style="font-size:16px; color:${cnt > 0 ? "var(--accent-2)" : "var(--text-muted)"};">${cnt} трен.</div>
-      <div class="stat-lbl">${g} ${cnt === 0 ? "(пора!)" : ""}</div>
-    `;
+    div.innerHTML = `<div class="stat-val" style="font-size:15px; color:${cnt > 0 ? "var(--accent-2)" : "var(--text-muted)"};">${cnt} трен.</div><div class="stat-lbl">${g} ${cnt === 0 ? "(пора!)" : ""}</div>`;
     sumBox.appendChild(div);
   });
 }
+function resetMuscleWeek() { state.workedMuscles = {}; saveState(); renderMuscleMap(); }
 
-function resetMuscleWeek() {
-  state.workedMuscles = {};
-  saveState();
-  renderMuscleMap();
-}
-
-// HIIT Timer
-let hiitTimer = null;
-let hiitRunning = false;
-let hiitPhase = "work";
-let hiitSec = 30;
-let hiitCurRound = 1;
-
+let hiitTimer = null, hiitRunning = false, hiitPhase = "work", hiitSec = 30, hiitCurRound = 1;
 function toggleHiit() {
-  if (hiitRunning) {
-    clearInterval(hiitTimer);
-    hiitRunning = false;
-    document.getElementById("hiit-start-btn").textContent = "▶ Продолжить";
-    return;
-  }
+  if (hiitRunning) { clearInterval(hiitTimer); hiitRunning = false; document.getElementById("hiit-start-btn").textContent = "▶ Продолжить"; return; }
   const workDur = Number(document.getElementById("hiit-work").value) || 30;
   const restDur = Number(document.getElementById("hiit-rest").value) || 15;
   const totalRounds = Number(document.getElementById("hiit-rounds").value) || 6;
-
-  if (document.getElementById("hiit-phase-label").textContent === "ГОТОВ К СТАРТУ") {
-    hiitPhase = "work";
-    hiitSec = workDur;
-    hiitCurRound = 1;
-    notifySignal(880, 0.2, 1);
-  }
-
-  hiitRunning = true;
-  document.getElementById("hiit-start-btn").textContent = "⏸ Пауза";
-  updateHiitUI(totalRounds);
-
+  if (document.getElementById("hiit-phase-label").textContent === "ГОТОВ К СТАРТУ") { hiitPhase = "work"; hiitSec = workDur; hiitCurRound = 1; notifySignal(880, 0.2, 1); }
+  hiitRunning = true; document.getElementById("hiit-start-btn").textContent = "⏸ Пауза"; updateHiitUI(totalRounds);
   hiitTimer = setInterval(() => {
     hiitSec--;
     if (hiitSec <= 0) {
       if (hiitPhase === "work") {
         if (hiitCurRound >= totalRounds) {
-          clearInterval(hiitTimer);
-          hiitRunning = false;
+          clearInterval(hiitTimer); hiitRunning = false;
           document.getElementById("hiit-phase-label").textContent = "ФИНИШ! ОТЛИЧНО!";
           document.getElementById("hiit-display").textContent = "00:00";
           document.getElementById("hiit-start-btn").textContent = "▶ Старт";
-          notifySignal(980, 0.2, 3);
-          return;
+          notifySignal(980, 0.2, 3); return;
         }
-        hiitPhase = "rest";
-        hiitSec = restDur;
-        notifySignal(520, 0.25, 2);
-      } else {
-        hiitPhase = "work";
-        hiitCurRound++;
-        hiitSec = workDur;
-        notifySignal(880, 0.2, 1);
-      }
+        hiitPhase = "rest"; hiitSec = restDur; notifySignal(520, 0.25, 2);
+      } else { hiitPhase = "work"; hiitCurRound++; hiitSec = workDur; notifySignal(880, 0.2, 1); }
     }
     updateHiitUI(totalRounds);
   }, 1000);
 }
-
 function updateHiitUI(totalRounds) {
   const lbl = document.getElementById("hiit-phase-label");
   lbl.textContent = hiitPhase === "work" ? "🔥 РАБОТА" : "😮‍💨 ОТДЫХ";
   lbl.style.color = hiitPhase === "work" ? "var(--accent-2)" : "var(--warn)";
-  const m = String(Math.floor(hiitSec / 60)).padStart(2, "0");
-  const s = String(hiitSec % 60).padStart(2, "0");
-  document.getElementById("hiit-display").textContent = `${m}:${s}`;
+  document.getElementById("hiit-display").textContent = `${String(Math.floor(hiitSec / 60)).padStart(2, "0")}:${String(hiitSec % 60).padStart(2, "0")}`;
   document.getElementById("hiit-round-label").textContent = `Раунд ${hiitCurRound} из ${totalRounds}`;
 }
-
 function resetHiit() {
-  clearInterval(hiitTimer);
-  hiitRunning = false;
+  clearInterval(hiitTimer); hiitRunning = false;
   const workDur = Number(document.getElementById("hiit-work").value) || 30;
   const totalRounds = Number(document.getElementById("hiit-rounds").value) || 6;
   document.getElementById("hiit-phase-label").textContent = "ГОТОВ К СТАРТУ";
@@ -1743,9 +1705,7 @@ function resetHiit() {
   document.getElementById("hiit-start-btn").textContent = "▶ Старт";
 }
 
-// ==================== NUTRITION, CUSTOM FOODS & SHOPPING ====================
 let activeFoodCat = "Все";
-
 function saveCustomFood() {
   const name = document.getElementById("cf-name").value.trim();
   const cat = customSelectValues["cf-cat-wrap"] || "Завтрак";
@@ -1754,28 +1714,20 @@ function saveCustomFood() {
   const f = Number(document.getElementById("cf-f").value) || 0;
   const c = Number(document.getElementById("cf-c").value) || 0;
   if (!name || kcal <= 0) return alert("Укажи название и калорийность блюда.");
-
   const id = "cf_" + Date.now();
   state.customFoods.unshift({ id, cat, name, kcal, p, f, c, shop: [name] });
-  state.mealsToday.push(id);
-  saveState();
-  closeModal("modal-custom-food");
-  document.getElementById("cf-name").value = "";
-  renderNutrition();
+  state.mealsToday.push(id); saveState(); closeModal("modal-custom-food");
+  document.getElementById("cf-name").value = ""; renderNutrition();
 }
-
 function renderNutrition() {
-  const t = calcTargets();
-  const allFoods = getAllFoods();
+  const t = calcTargets(), allFoods = getAllFoods();
   document.getElementById("kcal-goal").textContent = t.kcal;
   document.getElementById("prot-goal").textContent = t.prot;
   document.getElementById("fat-goal").textContent = t.fat;
   document.getElementById("carb-goal").textContent = t.carb;
-
   let sumK = 0, sumP = 0, sumF = 0, sumC = 0;
   const eatenBox = document.getElementById("eaten-list");
   eatenBox.innerHTML = "";
-
   if (state.mealsToday.length === 0) {
     eatenBox.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">Пока ничего не добавлено. Выбери готовый рацион выше или блюда ниже.</div>`;
   } else {
@@ -1784,321 +1736,146 @@ function renderNutrition() {
       if (!f) return;
       sumK += f.kcal; sumP += f.p; sumF += f.f; sumC += f.c;
       const row = document.createElement("div");
-      row.className = "checklist-item";
-      row.style.justifyContent = "space-between";
-      row.innerHTML = `
-        <div>
-          <div style="font-size:13px; font-weight:700;">${f.name}</div>
-          <div style="font-size:11px; color:var(--text-muted);">${f.kcal} ккал • Б:${f.p} Ж:${f.f} У:${f.c}</div>
-        </div>
-        <button class="btn btn-sm btn-ghost" onclick="removeMeal(${idx})">✕</button>
-      `;
+      row.className = "checklist-item"; row.style.justifyContent = "space-between";
+      row.innerHTML = `<div style="min-width:0; flex:1;"><div style="font-size:13px; font-weight:700;">${f.name}</div><div style="font-size:11px; color:var(--text-muted);">${f.kcal} ккал • Б:${f.p} Ж:${f.f} У:${f.c}</div></div><button class="btn btn-sm btn-ghost" onclick="removeMeal(${idx})">✕</button>`;
       eatenBox.appendChild(row);
     });
   }
-
   document.getElementById("kcal-eaten").textContent = sumK;
   document.getElementById("prot-eaten").textContent = sumP + "г";
   document.getElementById("fat-eaten").textContent = sumF + "г";
   document.getElementById("carb-eaten").textContent = sumC + "г";
   document.getElementById("kcal-bar").style.width = Math.min(100, Math.round((sumK / t.kcal) * 100)) + "%";
-
   document.getElementById("water-text").textContent = `${state.waterMl} / ${t.water} мл`;
   document.getElementById("steps-text").textContent = `${state.steps} / 9000`;
 
-  // Meal Presets
   const presetsBox = document.getElementById("meal-presets");
   presetsBox.innerHTML = "";
   MEAL_PRESETS.forEach(pr => {
     const div = document.createElement("div");
-    div.className = "ex-card";
-    div.style.marginBottom = "0";
-    div.innerHTML = `
-      <div style="font-weight:700; font-size:14px;">${pr.title}</div>
-      <div style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;">${pr.desc}</div>
-      <button class="btn btn-sm btn-block" onclick="applyMealPreset('${pr.id}')">Загрузить рацион</button>
-    `;
+    div.className = "ex-card"; div.style.marginBottom = "0";
+    div.innerHTML = `<div style="font-weight:700; font-size:14px;">${pr.title}</div><div style="font-size:12px; color:var(--text-muted); margin:4px 0 8px;">${pr.desc}</div><button class="btn btn-sm btn-block" onclick="applyMealPreset('${pr.id}')">Загрузить рацион</button>`;
     presetsBox.appendChild(div);
   });
 
-  // Food Filter Chips & Search
   const cats = ["Все", "Завтрак", "Обед", "Ужин", "Перекус"];
   const chipsBox = document.getElementById("food-filter-chips");
   chipsBox.innerHTML = "";
   cats.forEach(c => {
     const b = document.createElement("button");
     b.className = "chip" + (c === activeFoodCat ? " active" : "");
-    b.textContent = c;
-    b.onclick = () => { activeFoodCat = c; renderNutrition(); };
-    chipsBox.appendChild(b);
+    b.textContent = c; b.onclick = () => { activeFoodCat = c; renderNutrition(); }; chipsBox.appendChild(b);
   });
 
   const query = (document.getElementById("food-search")?.value || "").trim().toLowerCase();
   const catBox = document.getElementById("food-catalog");
   catBox.innerHTML = "";
-  allFoods
-    .filter(f => (activeFoodCat === "Все" || f.cat === activeFoodCat) && (!query || f.name.toLowerCase().includes(query)))
-    .forEach(f => {
-      const row = document.createElement("div");
-      row.className = "checklist-item";
-      row.style.justifyContent = "space-between";
-      row.innerHTML = `
-        <div>
-          <div style="font-size:13px; font-weight:700;">${f.name}</div>
-          <div style="font-size:11px; color:var(--text-muted);">${f.cat} • ${f.kcal} ккал (Б:${f.p} Ж:${f.f} У:${f.c})</div>
-        </div>
-        <button class="btn btn-sm btn-green" onclick="addMeal('${f.id}')">+</button>
-      `;
-      catBox.appendChild(row);
-    });
-
-  if (state.nutritionHistory && state.nutritionHistory.length > 0) {
-    document.getElementById("nutrition-history-card").style.display = "block";
-    document.getElementById("nutrition-history-list").innerHTML = state.nutritionHistory.map(h =>
-      `<div class="checklist-item" style="justify-content:space-between;">
-        <span>📅 ${h.date}</span>
-        <b>${h.kcal} ккал • Белки: ${h.prot}г</b>
-      </div>`
-    ).join("");
-  }
+  allFoods.filter(f => (activeFoodCat === "Все" || f.cat === activeFoodCat) && (!query || f.name.toLowerCase().includes(query))).forEach(f => {
+    const row = document.createElement("div");
+    row.className = "checklist-item"; row.style.justifyContent = "space-between";
+    row.innerHTML = `<div style="min-width:0; flex:1;"><div style="font-size:13px; font-weight:700;">${f.name}</div><div style="font-size:11px; color:var(--text-muted);">${f.cat} • ${f.kcal} ккал (Б:${f.p} Ж:${f.f} У:${f.c})</div></div><button class="btn btn-sm btn-green" onclick="addMeal('${f.id}')">+</button>`;
+    catBox.appendChild(row);
+  });
 }
-
-function applyMealPreset(presetId) {
-  const pr = MEAL_PRESETS.find(p => p.id === presetId);
-  if (!pr) return;
-  state.mealsToday = [...pr.items];
-  saveState();
-  renderNutrition();
-}
-
-function addMeal(fid) {
-  state.mealsToday.push(fid);
-  saveState();
-  renderNutrition();
-}
-
-function removeMeal(idx) {
-  state.mealsToday.splice(idx, 1);
-  saveState();
-  renderNutrition();
-}
-
-function clearMeals() {
-  state.mealsToday = [];
-  saveState();
-  renderNutrition();
-}
-
+function applyMealPreset(presetId) { const pr = MEAL_PRESETS.find(p => p.id === presetId); if (!pr) return; state.mealsToday = [...pr.items]; saveState(); renderNutrition(); }
+function addMeal(fid) { state.mealsToday.push(fid); saveState(); renderNutrition(); }
+function removeMeal(idx) { state.mealsToday.splice(idx, 1); saveState(); renderNutrition(); }
+function clearMeals() { state.mealsToday = []; saveState(); renderNutrition(); }
 function addWater(ml) { state.waterMl += ml; saveState(); renderNutrition(); }
 function resetWater() { state.waterMl = 0; saveState(); renderNutrition(); }
 function addSteps(st) { state.steps += st; saveState(); renderNutrition(); }
 function resetSteps() { state.steps = 0; saveState(); renderNutrition(); }
-
 function generateShoppingList(days) {
   const allFoods = getAllFoods();
   const itemsToUse = state.mealsToday.length > 0 ? state.mealsToday : MEAL_PRESETS[1].items;
   const lines = [];
-  itemsToUse.forEach(fid => {
-    const f = allFoods.find(x => x.id === fid);
-    if (f && f.shop) f.shop.forEach(s => lines.push(`${s} × ${days} дн.`));
-  });
-  const box = document.getElementById("shopping-list-content");
-  box.innerHTML = `<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Собрано по текущему рациону на <b>${days} дн.</b>:</div>` +
-    lines.map(l => `<div class="checklist-item"><input type="checkbox"><span>${l}</span></div>`).join("");
+  itemsToUse.forEach(fid => { const f = allFoods.find(x => x.id === fid); if (f && f.shop) f.shop.forEach(s => lines.push(`${s} × ${days} дн.`)); });
+  document.getElementById("shopping-list-content").innerHTML = `<div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">Собрано по рациону на <b>${days} дн.</b>:</div>` + lines.map(l => `<div class="checklist-item"><input type="checkbox"><span>${l}</span></div>`).join("");
 }
 
-// ==================== CALCULATORS (1RM & BARBELL PLATES) ====================
 function calc1RM() {
   const w = Number(document.getElementById("calc-1rm-w").value) || 0;
   const r = Number(document.getElementById("calc-1rm-r").value) || 1;
   const oneRM = r === 1 ? w : Math.round(w * (1 + r / 30));
-  const box = document.getElementById("calc-1rm-result");
-  box.innerHTML = `
+  document.getElementById("calc-1rm-result").innerHTML = `
     <div class="grid-4">
       <div class="stat-box"><div class="stat-val">${oneRM} кг</div><div class="stat-lbl">Максимум 1RM</div></div>
-      <div class="stat-box"><div class="stat-val" style="color:var(--accent-2);">${Math.round(oneRM * 0.5)} кг</div><div class="stat-lbl">Разминка (50%)</div></div>
-      <div class="stat-box"><div class="stat-val" style="color:var(--warn);">${Math.round(oneRM * 0.72)} кг</div><div class="stat-lbl">Масса (72%)</div></div>
-      <div class="stat-box"><div class="stat-val" style="color:var(--purple);">${Math.round(oneRM * 0.85)} кг</div><div class="stat-lbl">Сила (85%)</div></div>
-    </div>
-  `;
+      <div class="stat-box"><div class="stat-val" style="color:var(--accent-2);">${Math.round(oneRM*0.5)} кг</div><div class="stat-lbl">Разминка (50%)</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--warn);">${Math.round(oneRM*0.72)} кг</div><div class="stat-lbl">Масса (72%)</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--purple);">${Math.round(oneRM*0.85)} кг</div><div class="stat-lbl">Сила (85%)</div></div>
+    </div>`;
 }
-
 function calcPlates() {
   const target = Number(document.getElementById("plate-target").value) || 20;
   const bar = Number(customSelectValues["plate-bar-wrap"]) || 20;
   let perSide = (target - bar) / 2;
   const resBox = document.getElementById("plate-result");
-
-  if (perSide < 0) {
-    resBox.innerHTML = `<div style="color:var(--warn); font-size:13px; margin-top:8px;">Вес меньше веса самого грифа (${bar} кг).</div>`;
-    return;
-  }
-  if (perSide === 0) {
-    resBox.innerHTML = `<div style="color:var(--accent-2); font-size:13px; margin-top:8px;">Пустой гриф (${bar} кг) без блинов.</div>`;
-    return;
-  }
-
-  const avail = [
-    { w: 25, h: 68, color: "#ef4444" },
-    { w: 20, h: 64, color: "#3b82f6" },
-    { w: 15, h: 58, color: "#eab308" },
-    { w: 10, h: 52, color: "#22c55e" },
-    { w: 5,  h: 44, color: "#f8fafc", text: "#0f172a" },
-    { w: 2.5, h: 38, color: "#94a3b8", text: "#0f172a" },
-    { w: 1.25, h: 32, color: "#64748b" }
-  ];
-
-  const chosen = [];
-  let rem = perSide;
-  avail.forEach(p => {
-    while (rem >= p.w - 0.01) {
-      chosen.push(p);
-      rem = Math.round((rem - p.w) * 100) / 100;
-    }
-  });
-
-  const platesHtml = chosen.map(p => `<div class="plate" style="height:${p.h}px; background:${p.color}; color:${p.text || "#fff"};">${p.w}</div>`).join("");
-  resBox.innerHTML = `
-    <div style="font-size:13px; margin-top:8px;">На каждую сторону повесить: <b>${chosen.map(p => p.w + " кг").join(" + ") || "ничего"}</b></div>
-    <div class="barbell-visual">
-      <div class="bar-shaft"></div>
-      <div class="bar-collar"></div>
-      ${platesHtml}
-    </div>
-  `;
+  if (perSide < 0) { resBox.innerHTML = `<div style="color:var(--warn); font-size:13px; margin-top:8px;">Вес меньше веса грифа (${bar} кг).</div>`; return; }
+  if (perSide === 0) { resBox.innerHTML = `<div style="color:var(--accent-2); font-size:13px; margin-top:8px;">Пустой гриф (${bar} кг) без блинов.</div>`; return; }
+  const avail = [{ w: 25, h: 68, color: "#ef4444" }, { w: 20, h: 64, color: "#3b82f6" }, { w: 15, h: 58, color: "#eab308" }, { w: 10, h: 52, color: "#22c55e" }, { w: 5, h: 44, color: "#64748b" }, { w: 2.5, h: 38, color: "#475569" }, { w: 1.25, h: 32, color: "#334155" }];
+  const chosen = []; let rem = perSide;
+  avail.forEach(p => { while (rem >= p.w - 0.01) { chosen.push(p); rem = Math.round((rem - p.w) * 100) / 100; } });
+  const platesHtml = chosen.map(p => `<div class="plate" style="height:${p.h}px; background:${p.color};">${p.w}</div>`).join("");
+  resBox.innerHTML = `<div style="font-size:13px; margin-top:8px;">На каждую сторону повесить: <b>${chosen.map(p => p.w + " кг").join(" + ") || "ничего"}</b></div><div class="barbell-visual"><div class="bar-shaft"></div><div class="bar-collar"></div>${platesHtml}</div>`;
 }
 
-// ==================== PROGRESS, HEATMAP & PR ANALYTICS ====================
 function logBodyStats() {
   const w = Number(document.getElementById("new-weight-input").value);
   const waist = Number(document.getElementById("new-waist-input").value) || null;
   if (!w) return;
   state.bodyHistory.push({ date: new Date().toLocaleDateString("ru-RU"), weight: w, waist });
-  state.profile.weight = w;
-  saveState();
-  document.getElementById("new-weight-input").value = "";
-  document.getElementById("new-waist-input").value = "";
+  state.profile.weight = w; saveState();
+  document.getElementById("new-weight-input").value = ""; document.getElementById("new-waist-input").value = "";
   renderProgress();
 }
-
 function renderAttendanceHeatmap() {
   const activeDates = new Set(state.workoutHistory.map(w => w.isoDate || ""));
-  document.getElementById("streak-badge").textContent = `Всего тренировок: ${state.workoutHistory.length}`;
+  document.getElementById("streak-badge").textContent = `Тренировок: ${state.workoutHistory.length}`;
   const hmBox = document.getElementById("attendance-heatmap");
   hmBox.innerHTML = "";
-
   const now = new Date();
   for (let i = 27; i >= 0; i--) {
-    const d = new Date(now);
-    d.setDate(now.getDate() - i);
+    const d = new Date(now); d.setDate(now.getDate() - i);
     const iso = d.toISOString().slice(0, 10);
     const cell = document.createElement("div");
     cell.className = "hm-cell" + (activeDates.has(iso) ? " active-day" : "") + (i === 0 ? " today" : "");
-    cell.textContent = d.getDate();
-    cell.title = iso;
-    hmBox.appendChild(cell);
+    cell.textContent = d.getDate(); hmBox.appendChild(cell);
   }
 }
-
 function renderExerciseChart() {
   const exId = customSelectValues["pr-exercise-select-wrap"] || EXERCISES_DB[0].id;
   const hist = state.exHistory[exId] || [];
   const curW = state.weights[exId] || 0;
   const maxW = hist.length > 0 ? Math.max(...hist.map(h => h.weight), curW) : curW;
   const maxReps = hist.length > 0 ? Math.max(...hist.map(h => h.maxReps)) : 0;
-
-  document.getElementById("ex-pr-stats").innerHTML = `
-    <div class="stat-box"><div class="stat-val">${maxW} кг</div><div class="stat-lbl">Рекорд веса (PR)</div></div>
-    <div class="stat-box"><div class="stat-val" style="color:var(--accent-2);">${maxReps}</div><div class="stat-lbl">Макс. повторений</div></div>
-    <div class="stat-box"><div class="stat-val" style="color:var(--warn);">${hist.length}</div><div class="stat-lbl">Тренировок в упр.</div></div>
-  `;
-
+  document.getElementById("ex-pr-stats").innerHTML = `<div class="stat-box"><div class="stat-val">${maxW} кг</div><div class="stat-lbl">Рекорд веса</div></div><div class="stat-box"><div class="stat-val" style="color:var(--accent-2);">${maxReps}</div><div class="stat-lbl">Макс. повторов</div></div><div class="stat-box"><div class="stat-val" style="color:var(--warn);">${hist.length}</div><div class="stat-lbl">Тренировок</div></div>`;
   const chartBox = document.getElementById("ex-chart-box");
-  if (hist.length < 2) {
-    chartBox.innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center;">Заверши хотя бы 2 тренировки с этим упражнением, чтобы увидеть график роста рабочего веса.</div>`;
-    return;
-  }
-  const weights = hist.map(h => h.weight);
-  const minVal = Math.min(...weights) - 2.5;
-  const maxVal = Math.max(...weights) + 2.5;
-  const w = 300, h = 85;
-  const pts = weights.map((val, idx) => {
-    const x = Math.round((idx / (weights.length - 1)) * (w - 20) + 10);
-    const y = Math.round(h - ((val - minVal) / (maxVal - minVal || 1)) * (h - 20) - 10);
-    return `${x},${y}`;
-  }).join(" ");
-
-  chartBox.innerHTML = `
-    <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:95px;">
-      <polyline fill="none" stroke="#10b981" stroke-width="3" points="${pts}"/>
-    </svg>
-  `;
+  if (hist.length < 2) { chartBox.innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center;">Заверши хотя бы 2 тренировки с этим упражнением, чтобы увидеть график.</div>`; return; }
+  const weights = hist.map(h => h.weight), minVal = Math.min(...weights) - 2.5, maxVal = Math.max(...weights) + 2.5, w = 300, h = 85;
+  const pts = weights.map((val, idx) => `${Math.round((idx / (weights.length - 1)) * (w - 20) + 10)},${Math.round(h - ((val - minVal) / (maxVal - minVal || 1)) * (h - 20) - 10)}`).join(" ");
+  chartBox.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:95px;"><polyline fill="none" stroke="#10b981" stroke-width="3" points="${pts}"/></svg>`;
 }
-
 function renderProgress() {
   renderAttendanceHeatmap();
-
-  const prOptions = EXERCISES_DB.map(ex => ({
-    value: ex.id,
-    label: `${ex.name} (${ex.muscle})`
-  }));
-  renderCustomSelect("pr-exercise-select-wrap", prOptions, customSelectValues["pr-exercise-select-wrap"] || EXERCISES_DB[0].id, () => {
-    renderExerciseChart();
-  });
+  renderCustomSelect("pr-exercise-select-wrap", EXERCISES_DB.map(ex => ({ value: ex.id, label: `${ex.name} (${ex.muscle})` })), customSelectValues["pr-exercise-select-wrap"] || EXERCISES_DB[0].id, () => renderExerciseChart());
   renderExerciseChart();
-
-  const hist = state.bodyHistory;
-  const chartBox = document.getElementById("weight-chart-box");
-  if (hist.length < 2) {
-    chartBox.innerHTML = `<div style="font-size:13px; color:var(--text-muted); text-align:center;">Запиши вес хотя бы 2 раза, чтобы появился график. Текущий вес: <b>${hist[0]?.weight || state.profile.weight} кг</b></div>`;
-  } else {
-    const weights = hist.map(h => h.weight);
-    const minW = Math.min(...weights) - 1;
-    const maxW = Math.max(...weights) + 1;
-    const w = 300, h = 90;
-    const pts = weights.map((val, i) => {
-      const x = Math.round((i / (weights.length - 1)) * (w - 20) + 10);
-      const y = Math.round(h - ((val - minW) / (maxW - minW)) * (h - 20) - 10);
-      return `${x},${y}`;
-    }).join(" ");
-    chartBox.innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:100px;">
-        <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="${pts}"/>
-      </svg>
-    `;
+  const hist = state.bodyHistory, chartBox = document.getElementById("weight-chart-box");
+  if (hist.length < 2) { chartBox.innerHTML = `<div style="font-size:13px; color:var(--text-muted); text-align:center;">Запиши вес хотя бы 2 раза, чтобы появился график. Текущий вес: <b>${hist[0]?.weight || state.profile.weight} кг</b></div>`; }
+  else {
+    const weights = hist.map(h => h.weight), minW = Math.min(...weights) - 1, maxW = Math.max(...weights) + 1, w = 300, h = 90;
+    const pts = weights.map((val, i) => `${Math.round((i / (weights.length - 1)) * (w - 20) + 10)},${Math.round(h - ((val - minW) / (maxW - minW)) * (h - 20) - 10)}`).join(" ");
+    chartBox.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:100px;"><polyline fill="none" stroke="#0284c7" stroke-width="3" points="${pts}"/></svg>`;
   }
-
-  const listBox = document.getElementById("body-history-list");
-  listBox.innerHTML = hist.slice().reverse().slice(0, 6).map(item =>
-    `<div class="checklist-item" style="justify-content:space-between;">
-      <span>📅 ${item.date}</span>
-      <b>${item.weight} кг ${item.waist ? `• Талия ${item.waist} см` : ""}</b>
-    </div>`
-  ).join("");
-
+  document.getElementById("body-history-list").innerHTML = hist.slice().reverse().slice(0, 6).map(item => `<div class="checklist-item" style="justify-content:space-between;"><span>📅 ${item.date}</span><b>${item.weight} кг ${item.waist ? `• Талия ${item.waist} см` : ""}</b></div>`).join("");
   const wHistBox = document.getElementById("workout-history-list");
-  if (state.workoutHistory.length === 0) {
-    wHistBox.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">Завершённых тренировок пока нет. Нажми «Завершить и сохранить тренировку» после занятий!</div>`;
-  } else {
-    wHistBox.innerHTML = state.workoutHistory.slice(0, 12).map(w =>
-      `<div class="checklist-item" style="justify-content:space-between;">
-        <div>
-          <div style="font-size:13px; font-weight:700;">${w.title}</div>
-          <div style="font-size:11px; color:var(--text-muted);">${w.date}</div>
-        </div>
-        <span style="color:var(--accent-2); font-weight:700; font-size:12px;">~${w.tonnage} ${w.type === "cardio" ? "ккал" : "кг"}</span>
-      </div>`
-    ).join("");
-  }
+  wHistBox.innerHTML = state.workoutHistory.length === 0 ? `<div style="font-size:13px; color:var(--text-muted);">Завершённых тренировок пока нет.</div>` : state.workoutHistory.slice(0, 12).map(w => `<div class="checklist-item" style="justify-content:space-between;"><div style="min-width:0; flex:1;"><div style="font-size:13px; font-weight:700;">${w.title}</div><div style="font-size:11px; color:var(--text-muted);">${w.date}</div></div><span style="color:var(--accent-2); font-weight:700; font-size:12px; flex-shrink:0;">~${w.tonnage} ${w.type === "cardio" ? "ккал" : "кг"}</span></div>`).join("");
 }
 
-// ==================== RECOVERY & GUIDE ====================
 function showPainAdvice(key, btn) {
   document.querySelectorAll("#tab-guide .chip").forEach(c => c.classList.remove("active"));
   if (btn) btn.classList.add("active");
   document.getElementById("pain-advice-box").innerHTML = PAIN_ADVICE[key];
 }
-
 function renderRecoveryAndGuide() {
   showPainAdvice("doms");
   const recBox = document.getElementById("recovery-checklist");
@@ -2108,59 +1885,27 @@ function renderRecoveryAndGuide() {
     const div = document.createElement("div");
     div.className = "checklist-item" + (checked ? " checked" : "");
     div.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""}><span>${txt}</span>`;
-    div.onclick = () => {
-      state.recoveryDone[idx] = !state.recoveryDone[idx];
-      saveState();
-      renderRecoveryAndGuide();
-    };
+    div.onclick = () => { state.recoveryDone[idx] = !state.recoveryDone[idx]; saveState(); renderRecoveryAndGuide(); };
     recBox.appendChild(div);
   });
-
-  const gBox = document.getElementById("guide-accordion");
-  gBox.innerHTML = GUIDE_TOPICS.map(t => `
-    <div class="ex-card">
-      <div style="font-weight:700; font-size:14px; margin-bottom:4px;">${t.q}</div>
-      <div style="font-size:13px; color:#cbd5e1;">${t.a}</div>
-    </div>
-  `).join("");
+  document.getElementById("guide-accordion").innerHTML = GUIDE_TOPICS.map(t => `<div class="ex-card"><div style="font-weight:700; font-size:14px; margin-bottom:4px;">${t.q}</div><div style="font-size:13px; color:var(--text);">${t.a}</div></div>`).join("");
 }
 
-// ==================== BACKUP EXPORT / IMPORT ====================
 function exportBackup() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "fitness_start_max_backup.json";
-  a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fitness_start_max_backup.json"; a.click();
 }
-
 function importBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
+  const file = event.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = function(e) {
-    try {
-      const data = JSON.parse(e.target.result);
-      state = Object.assign({}, state, data);
-      saveState();
-      initApp();
-      alert("Резервная копия успешно восстановлена!");
-    } catch (err) {
-      alert("Ошибка чтения файла копии.");
-    }
+    try { state = Object.assign({}, state, JSON.parse(e.target.result)); saveState(); initApp(); alert("Резервная копия восстановлена!"); }
+    catch (err) { alert("Ошибка чтения файла."); }
   };
   reader.readAsText(file);
 }
 
-// ==================== INIT ====================
-function initApp() {
-  loadProfileUI();
-  populateProgramSelectors();
-  renderWorkout();
-  renderNutrition();
-  renderRecoveryAndGuide();
-}
-
+function initApp() { applyTheme(state.theme || "dark"); loadProfileUI(); populateProgramSelectors(); renderWorkout(); renderNutrition(); renderRecoveryAndGuide(); }
 initApp();
 </script>
 </body>

@@ -1,0 +1,6 @@
+{
+  "appId": "ru.fitnessstart.max",
+  "appName": "Фитнес-Старт MAX",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
